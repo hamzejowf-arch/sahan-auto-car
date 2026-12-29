@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2747">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Management | SAHAN AUTO CAR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        if (window.localStorage.getItem("sahan-admin-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (error) {
+        console.warn("Admin theme preference could not be loaded:", error);
+      }
+    }());
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./sahan-starter-catalog.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f2747;
+      --navy-light: #193c64;
+      --orange: #d97706;
+      --ink: #172235;
+      --muted: #68768a;
+      --line: #dce3ec;
+      --paper: #fff;
+      --background: #f3f6fa;
+      --green: #16794e;
+      --red: #b42318;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e8eef7;
+      --muted: #a8b5c5;
+      --line: #34445a;
+      --paper: #17263a;
+      --background: #0b1524;
+      --green: #168253;
+      --red: #ff8179;
+    }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--background); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px max(20px, calc((100% - 1200px) / 2)); background: var(--navy); color: #fff; }
+    .brand { font: 800 19px/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: .02em; }
+    .brand small { display: block; margin-top: 3px; color: #d4dfec; font: 600 10px/1.2 "DM Sans", sans-serif; letter-spacing: .12em; }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .user-email { max-width: 260px; overflow: hidden; color: #d8e3ef; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .theme-toggle { white-space: nowrap; }
+    .theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .theme-toggle .sun-icon, .theme-toggle.is-dark .moon-icon { display: none; }
+    .theme-toggle.is-dark .sun-icon { display: block; }
+    .shell { width: min(1200px, calc(100% - 32px)); margin: 26px auto 60px; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 8px 25px rgb(15 39 71 / 5%); }
+    .login-wrap { display: grid; min-height: calc(100vh - 86px); place-items: center; padding: 24px; }
+    .login-card { width: min(430px, 100%); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8px; font: 800 27px/1.2 "Plus Jakarta Sans", sans-serif; }
+    h2 { margin-bottom: 15px; font: 800 18px/1.3 "Plus Jakarta Sans", sans-serif; }
+    .muted, .hint { color: var(--muted); }
+    .hint { margin: 0 0 19px; font-size: 13px; line-height: 1.55; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; }
+    input, select, textarea { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 3px solid rgb(37 99 235 / 16%); border-color: #3978be; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .check-row label { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+    .check-row input { width: 17px; min-height: 17px; margin: 0; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+    .button:hover { background: var(--navy-light); }
+    .button:disabled { cursor: wait; opacity: .6; }
+    .button.secondary { border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
+    .button.secondary:hover { background: #f7f9fc; }
+    .button.danger { background: #fff1f0; color: var(--red); }
+    .button.danger:hover { background: #ffe1df; }
+    .button.small { min-height: 32px; padding: 6px 9px; font-size: 12px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .notice { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #bdd6f3; border-radius: 9px; background: #eff6ff; color: #174579; font-size: 13px; line-height: 1.5; }
+    .notice.error { border-color: #f2b8b5; background: #fff3f2; color: var(--red); }
+    .notice.success { border-color: #b8ddc9; background: #effaf3; color: var(--green); }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 18px; }
+    .stat { padding: 17px 19px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+    .stat span { display: block; color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; margin-top: 5px; color: var(--navy); font: 800 25px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; padding: 6px; border: 1px solid var(--line); border-radius: 11px; background: #eaf0f6; }
+    .tab { min-height: 38px; padding: 8px 13px; border: 0; border-radius: 8px; background: transparent; color: #536277; font-weight: 700; }
+    .tab[aria-selected="true"] { background: var(--green); color: #fff; box-shadow: 0 2px 7px rgb(22 121 78 / 22%); }
+    .tab[aria-selected="true"]:hover { background: #126b44; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 16px; }
+    .panel-head h2 { margin-bottom: 4px; }
+    .panel-head p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .columns { display: grid; grid-template-columns: minmax(280px, .85fr) minmax(0, 1.5fr); gap: 17px; align-items: start; }
+    .subcard { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 11px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+    td strong { color: var(--ink); }
+    .row-title { display: flex; min-width: 180px; align-items: center; gap: 9px; }
+    .row-title img { width: 52px; height: 42px; flex: 0 0 auto; border-radius: 6px; background: #edf1f5; object-fit: cover; }
+    .row-title small { display: block; margin-top: 3px; color: var(--muted); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { display: inline-flex; padding: 4px 8px; border-radius: 99px; background: #edf2f7; color: #536277; font-size: 10px; font-weight: 700; }
+    .pill.active, .pill.completed { background: #e9f8ef; color: #16794e; }
+    .pill.new { background: #fff4df; color: #9a5700; }
+    .pill.contacted, .pill.processing { background: #eaf3ff; color: #245c9b; }
+    .pill.cancelled, .pill.inactive { background: #fff0ef; color: #a6302b; }
+    .requests-table { min-width: 940px; table-layout: fixed; }
+    .requests-table th:nth-child(1), .requests-table td:nth-child(1) { width: 16%; }
+    .requests-table th:nth-child(2), .requests-table td:nth-child(2) { width: 18%; }
+    .requests-table th:nth-child(3), .requests-table td:nth-child(3) { width: 31%; }
+    .requests-table th:nth-child(4), .requests-table td:nth-child(4) { width: 15%; }
+    .requests-table th:nth-child(5), .requests-table td:nth-child(5) { width: 12%; }
+    .requests-table th:nth-child(6), .requests-table td:nth-child(6) { width: 8%; }
+    .request-message { margin: 0; overflow-wrap: anywhere; line-height: 1.45; }
+    .request-message.is-collapsed { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+    .request-detail-toggle { margin-top: 5px; padding: 0; border: 0; background: transparent; color: var(--green); font-size: 11px; font-weight: 800; text-decoration: underline; }
+    .request-meta { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; line-height: 1.45; overflow-wrap: anywhere; }
+    .request-service { display: grid; justify-items: start; gap: 6px; }
+    .request-service-status { display: inline-flex; padding: 4px 7px; border-radius: 99px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .request-service-status.not-served { background: #fff4df; color: #9a5700; }
+    .request-service-status.served { background: #e9f8ef; color: var(--green); }
+    .button.request-mark-served { min-height: 29px; padding: 5px 7px; border: 1px solid #b8ddc9; background: #effaf3; color: var(--green); font-size: 10px; }
+    .button.request-mark-served:hover { background: #e1f5e9; }
+    :root[data-theme="dark"] .button.secondary:hover { background: #22354c; }
+    :root[data-theme="dark"] .button.danger { background: #422527; color: #ffaaa4; }
+    :root[data-theme="dark"] .button.danger:hover { background: #563032; }
+    :root[data-theme="dark"] .notice { border-color: #294a6e; background: #172b43; color: #c4dcf6; }
+    :root[data-theme="dark"] .notice.error { border-color: #70413f; background: #3a2428; color: #ffaaa4; }
+    :root[data-theme="dark"] .notice.success { border-color: #285d47; background: #18372c; color: #95e0b4; }
+    :root[data-theme="dark"] .stat strong { color: #f1f5fa; }
+    :root[data-theme="dark"] .tabs { background: #111e30; }
+    :root[data-theme="dark"] .tab { color: #b8c5d5; }
+    :root[data-theme="dark"] .tab[aria-selected="true"] { color: #fff; }
+    :root[data-theme="dark"] .pill { background: #26364c; color: #c3d0df; }
+    :root[data-theme="dark"] .pill.active, :root[data-theme="dark"] .pill.completed { background: #173a2d; color: #8ce0b0; }
+    :root[data-theme="dark"] .pill.new, :root[data-theme="dark"] .request-service-status.not-served { background: #453516; color: #ffce7d; }
+    :root[data-theme="dark"] .pill.contacted, :root[data-theme="dark"] .pill.processing { background: #1e344f; color: #a9cbfa; }
+    :root[data-theme="dark"] .pill.cancelled, :root[data-theme="dark"] .pill.inactive { background: #452729; color: #ffaaa4; }
+    :root[data-theme="dark"] .request-service-status.served { background: #173a2d; color: #8ce0b0; }
+    :root[data-theme="dark"] .button.request-mark-served { border-color: #285d47; background: #18372c; color: #95e0b4; }
+    :root[data-theme="dark"] .button.request-mark-served:hover { background: #214635; }
+    .empty { padding: 25px 12px; color: var(--muted); text-align: center; }
+    .image-cropper { width: 100%; max-width: 320px; margin-top: 10px; }
+    .image-cropper[hidden] { display: none; }
+    .image-preview-frame { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #ffffff; }
+    .image-preview { width: 100%; height: 100%; display: block; margin: 0; object-fit: cover; transform-origin: center; }
+    .image-zoom-controls[hidden] { display: none; }
+    .image-zoom-label { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .image-zoom-control { width: 100%; margin-top: 5px; accent-color: var(--navy); }
+    .backup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .backup-card { padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    .backup-card p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .footer-note { margin-top: 20px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    @media (max-width: 850px) {
+      .columns { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 13px 15px; }
+      .user-email { display: none; }
+      .topbar-actions { gap: 6px; }
+      .theme-toggle { width: 34px; padding: 6px; }
+      .theme-toggle-label { display: none; }
+      .shell { width: calc(100% - 22px); margin: 15px auto 36px; }
+      .card { padding: 17px; }
+      .stats { gap: 8px; }
+      .stat { padding: 13px; }
+      .stat strong { font-size: 21px; }
+      .form-grid, .backup-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .panel-head { flex-direction: column; }
+      .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tab { padding-inline: 6px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SAHAN AUTO CAR<small>MANAGEMENT</small></div>
+    <div class="topbar-actions">
+      <span class="user-email" id="user-email"></span>
+      <button class="button secondary small theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 15.4A8.5 8.5 0 0 1 8.6 3.7 8.5 8.5 0 1 0 20.3 15.4Z"></path></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <span class="theme-toggle-label" id="theme-toggle-label">Dark mode</span>
+      </button>
+      <button class="button secondary small" id="sign-out" type="button" hidden>Ka bax</button>
+      <a class="button secondary small" href="./index.html">Bogga dadweynaha</a>
+    </div>
+  </header>
+
+  <main class="login-wrap" id="login-view">
+    <section class="card login-card">
+      <h1>Management</h1>
+      <p class="hint">Ku gal email-ka maamulka. Akoon cusub lagama samayn karo boggan.</p>
+      <div class="notice" id="login-notice" role="status" hidden></div>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field" style="margin-top:13px">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+          <button class="button" id="login-button" type="submit">Gal maamulka</button>
+          <button class="button secondary" id="reset-password" type="button">Dib u deji password-ka</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <main class="shell" id="admin-view" hidden>
+    <div class="notice" id="app-notice" role="status" hidden></div>
+    <section class="stats" aria-label="Tirakoobka maamulka">
+      <div class="stat"><span>Alaab firfircoon</span><strong id="stat-inventory">0</strong></div>
+      <div class="stat"><span>Dalabaad guud</span><strong id="stat-requests">0</strong></div>
+      <div class="stat"><span>Dalabaad cusub</span><strong id="stat-new-requests">0</strong></div>
+      <div class="stat"><span>Shahaadooyin</span><strong id="stat-certificates">0</strong></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Qaybaha maamulka">
+      <button class="tab" id="tab-inventory" type="button" role="tab" aria-controls="panel-inventory" aria-selected="true">Alaabta</button>
+      <button class="tab" id="tab-requests" type="button" role="tab" aria-controls="panel-requests" aria-selected="false">Dalabaadka</button>
+      <button class="tab" id="tab-certificates" type="button" role="tab" aria-controls="panel-certificates" aria-selected="false">Shahaadooyinka</button>
+      <button class="tab" id="tab-backup" type="button" role="tab" aria-controls="panel-backup" aria-selected="false">Backup</button>
+    </nav>
+
+    <section class="card" id="panel-inventory" role="tabpanel" aria-labelledby="tab-inventory">
+      <div class="panel-head">
+        <div><h2>Maamulka alaabta iyo koorsooyinka</h2><p>Kaliya xogta firfircoon ayaa dadweynaha ka muuqata. Liiska bilowga 10-10 ayaad u daabici kartaa marka xogta la xaqiijiyo.</p></div>
+        <div class="panel-actions">
+          <button class="button secondary" id="seed-catalog" type="button" hidden>Ku dar liiska bilowga (30 / 20 / 15 / 2)</button>
+          <button class="button" id="publish-starter-catalog" type="button" hidden>Daabac liiska bilowga (10-10)</button>
+          <button class="button secondary" id="replace-photo-less-toyotas" type="button" hidden>Beddel Toyota-yada sawir la'aanta ah</button>
+        </div>
+      </div>
+      <div class="columns">
+        <form class="subcard" id="inventory-form">
+          <h2 id="inventory-form-title">Ku dar xog cusub</h2>
+          <input id="inventory-id" type="hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="item-type">Qaybta</label>
+              <select id="item-type" required>
+                <option value="sale">Gaadhi iib ah</option>
+                <option value="rental">Gaadhi kiro ah</option>
+                <option value="accessory">Agab</option>
+                <option value="course">Koorso wadista</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="item-name">Magaca / cinwaanka</label>
+              <input id="item-name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="item-price">Qiimaha ($)</label>
+              <input id="item-price" type="number" min="0" step="0.01" required>
+            </div>
+            <div class="field">
+              <label for="item-tag">Calaamad gaaban</label>
+              <input id="item-tag" maxlength="50" placeholder="Tusaale: La hubiyey">
+            </div>
+            <div class="field">
+              <label for="item-location">Goobta</label>
+              <input id="item-location" maxlength="100" value="Hargeysa, Somaliland" required>
+            </div>
+            <div class="field full">
+              <label for="item-description">Faahfaahin</label>
+              <textarea id="item-description" maxlength="1200" required></textarea>
+            </div>
+            <div class="field full">
+              <label for="item-image-file">Sawirka sheygan (ikhtiyaari)</label>
+              <input id="item-image-file" type="file" accept="image/*">
+              <small class="hint">Sawirka hadda geli ama mar dambe ku dar. Browser-ku wuu yareynayaa ka hor kaydinta; faylka asalka ahi ha ka badnaan 8 MB.</small>
+              <div class="image-cropper" id="image-cropper" hidden>
+                <div class="image-preview-frame">
+                  <img class="image-preview" id="image-preview" alt="Horudhaca sawirka">
+                </div>
+                <div class="image-zoom-controls" id="image-zoom-controls">
+                  <label class="image-zoom-label" for="image-zoom">
+                    <span>Sawirka fogee ama soo dhowee</span>
+                    <span id="image-zoom-value">100%</span>
+                  </label>
+                  <input class="image-zoom-control" id="image-zoom" type="range" min="50" max="180" step="5" value="100">
+                  <small class="hint">Qaybta ka muuqata sanduuqa ayaa la kaydinayaa.</small>
+                </div>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="item-image-url">Ama geli URL sawir</label>
+              <input id="item-image-url" type="text" inputmode="url" maxlength="700000" placeholder="https://...">
+            </div>
+            <div class="field vehicle-field">
+              <label for="item-year">Sannadka</label>
+              <input id="item-year" type="number" min="1950" max="2100">
+            </div>
+            <div class="field vehicle-field">
+              <label for="item-vehicle-type">Nooca gaadhiga</label>
+              <input id="item-vehicle-type" maxlength="40" placeholder="4x4, Sedan...">
+            </div>
+            <div class="field vehicle-field">
+              <label for="item-mileage">Masaafada (km)</label>
+              <input id="item-mileage" type="number" min="0">
+            </div>
+            <div class="field vehicle-field">
+              <label for="item-fuel">Shidaalka</label>
+              <input id="item-fuel" maxlength="40">
+            </div>
+            <div class="field vehicle-field">
+              <label for="item-transmission">Gear-ka</label>
+              <input id="item-transmission" maxlength="40">
+            </div>
+            <div class="field rental-field">
+              <label for="item-seats">Kuraasta</label>
+              <input id="item-seats" type="number" min="1" max="100">
+            </div>
+            <div class="field duration-field">
+              <label for="item-duration">Muddada / qiime-sharraxaad</label>
+              <input id="item-duration" maxlength="60" placeholder="Maalintii ama 4 toddobaad">
+            </div>
+            <div class="field full check-row">
+              <label><input id="item-active" type="checkbox"> Ka muuqo bogga</label>
+              <label><input id="item-featured" type="checkbox"> Ku muuji xayaysiiska</label>
+              <label><input id="item-data-verified" type="checkbox"> Xogta iyo qiimaha waan xaqiijiyey</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button" id="save-inventory" type="submit">Kaydi</button>
+            <button class="button secondary" id="cancel-inventory-edit" type="button" hidden>Jooji wax-ka-beddelka</button>
+          </div>
+        </form>
+        <section class="subcard">
+          <h2>Liiska alaabta</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Alaabta</th><th>Qayb</th><th>Qiime</th><th>Goobta</th><th>Xaalad</th><th>Ficil</th></tr></thead>
+              <tbody id="inventory-list"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="inventory-empty" hidden>Weli wax xog ah lama gelin.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="card" id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+      <div class="panel-head"><div><h2>Dalabaadka iyo fariimaha</h2><p>Codsiyada bogga ka yimaada; xaaladda halkan ka beddel.</p></div></div>
+      <div class="table-wrap">
+        <table class="requests-table">
+          <thead><tr><th>Macmiil</th><th>Codsi</th><th>Faahfaahin</th><th>Taariikh</th><th>Service status</th><th>Ficil</th></tr></thead>
+          <tbody id="requests-list"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="requests-empty" hidden>Weli codsi ma soo gelin.</div>
+    </section>
+
+    <section class="card" id="panel-certificates" role="tabpanel" aria-labelledby="tab-certificates" hidden>
+      <div class="panel-head"><div><h2>Shahaadooyinka wadista</h2><p>Verification ID-ga waxaa isticmaala bogga dadweynaha si uu u hubiyo diiwaanka.</p></div></div>
+      <div class="columns">
+        <form class="subcard" id="certificate-form">
+          <h2 id="certificate-form-title">Ku dar shahaado</h2>
+          <input id="certificate-original-id" type="hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="certificate-id">Verification ID</label>
+              <input id="certificate-id" maxlength="24" pattern="[A-Za-z0-9-]{5,24}" required>
+            </div>
+            <div class="field">
+              <label for="certificate-name">Magaca ardayga</label>
+              <input id="certificate-name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="certificate-course">Koorso / fasal</label>
+              <input id="certificate-course" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="certificate-date">Taariikhda bixinta</label>
+              <input id="certificate-date" type="date" required>
+            </div>
+            <div class="field full check-row">
+              <label><input id="certificate-active" type="checkbox" checked> Shahaadadu waa ansax oo dadweynuhu xaqiijin karaan</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Kaydi shahaadada</button>
+            <button class="button secondary" id="cancel-certificate-edit" type="button" hidden>Jooji</button>
+          </div>
+        </form>
+        <section class="subcard">
+          <h2>Diiwaanka shahaadooyinka</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Arday</th><th>Koorso</th><th>Taariikh</th><th>Xaalad</th><th>Ficil</th></tr></thead>
+              <tbody id="certificates-list"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="certificates-empty" hidden>Weli shahaado lama diiwaangelin.</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="card" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
+      <div class="panel-head"><div><h2>Backup iyo soo-celin</h2><p>Nuqulka waxaa loo soo dejinayaa qalabkan; si ammaan ah u kaydi.</p></div></div>
+      <div class="backup-grid">
+        <div class="backup-card">
+          <h2>Samee backup</h2>
+          <p>Soo dejiso alaabta, dalabaadka iyo shahaadooyinka oo hal fayl JSON ah.</p>
+          <button class="button" id="download-backup" type="button">Soo dejiso backup</button>
+        </div>
+        <div class="backup-card">
+          <h2>Soo celi backup</h2>
+          <p>Dooro backup hore loo sameeyay. Xogta faylka waxaa lagu daraa ama lagu cusboonaysiiyaa ID-geeda; xog aan faylka ku jirin lama tirtirayo.</p>
+          <input id="backup-file" type="file" accept="application/json,.json">
+          <div class="form-actions"><button class="button secondary" id="restore-backup" type="button" disabled>Soo celi faylka</button></div>
+        </div>
+      </div>
+      <p class="footer-note">Faylka backup-ku waxa uu ka kooban yahay xogta xiriirka macaamiisha iyo shahaadooyinka. Ku kaydi meel ammaan ah, hana la wadaagin qof kale.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var ADMIN_UID = "SXKLxwq2aBUTvl7qOjaKYtq24K32";
+      var loginView = document.getElementById("login-view");
+      var adminView = document.getElementById("admin-view");
+      var loginNotice = document.getElementById("login-notice");
+      var appNotice = document.getElementById("app-notice");
+      var loginButton = document.getElementById("login-button");
+      var auth;
+      var db;
+      var inventory = [];
+      var requests = [];
+      var certificates = [];
+      var unsubscribe = [];
+      var selectedBackup = null;
+      var imageZoomBase = "";
+      var imageZoomRenderToken = 0;
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeToggleLabel = document.getElementById("theme-toggle-label");
+
+      function setAdminTheme(theme, persist) {
+        var isDark = theme === "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        themeToggle.classList.toggle("is-dark", isDark);
+        themeToggleLabel.textContent = isDark ? "Light mode" : "Dark mode";
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        if (!persist) return;
+        try {
+          window.localStorage.setItem("sahan-admin-theme", isDark ? "dark" : "light");
+        } catch (error) {
+          console.warn("Admin theme preference could not be saved:", error);
+        }
+      }
+
+      setAdminTheme(document.documentElement.dataset.theme, false);
+      themeToggle.addEventListener("click", function () {
+        setAdminTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+      });
+
+      function showNotice(element, message, type) {
+        element.textContent = message;
+        element.className = "notice" + (type ? " " + type : "");
+        element.hidden = false;
+      }
+
+      function hideNotice(element) {
+        element.hidden = true;
+        element.textContent = "";
+      }
+
+      function setBusy(button, busy, label) {
+        if (busy) {
+          button.dataset.originalLabel = button.textContent;
+          button.disabled = true;
+          button.textContent = label || "Sug...";
+          return;
+        }
+        button.disabled = false;
+        if (button.dataset.originalLabel) button.textContent = button.dataset.originalLabel;
+        delete button.dataset.originalLabel;
+      }
+
+      function formatDate(value) {
+        if (value == null || value === "") return "—";
+        var date = value && typeof value.toDate === "function" ? value.toDate() : new Date(value);
+        return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString("so-SO");
+      }
+
+      function timestampValue(value) {
+        if (value && typeof value.toMillis === "function") return value.toMillis();
+        var parsed = value ? new Date(value).getTime() : 0;
+        return Number.isNaN(parsed) ? 0 : parsed;
+      }
+
+      function escapeText(value) {
+        return String(value == null ? "" : value);
+      }
+
+      function addCell(row, value) {
+        var cell = document.createElement("td");
+        cell.textContent = escapeText(value);
+        row.appendChild(cell);
+        return cell;
+      }
+
+      function addButton(container, label, className, handler) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = className;
+        button.textContent = label;
+        button.addEventListener("click", handler);
+        container.appendChild(button);
+        return button;
+      }
+
+      function labelForType(type) {
+        return {
+          sale: "Iib",
+          rental: "Kiro",
+          accessory: "Agab",
+          course: "Koorso"
+        }[type] || type;
+      }
+
+      function isStarterCatalogItem(item) {
+        return Boolean(item && typeof item.id === "string" && item.id.indexOf("starter-") === 0);
+      }
+
+      function updateStats() {
+        document.getElementById("stat-inventory").textContent = String(inventory.filter(function (item) { return item.active !== false; }).length);
+        document.getElementById("stat-requests").textContent = String(requests.length);
+        document.getElementById("stat-new-requests").textContent = String(requests.filter(function (item) { return item.status === "new"; }).length);
+        document.getElementById("stat-certificates").textContent = String(certificates.length);
+      }
+
+      function startListeners() {
+        unsubscribe.forEach(function (stop) { stop(); });
+        unsubscribe = [
+          db.collection("inventory").onSnapshot(function (snapshot) {
+            inventory = snapshot.docs.map(function (doc) { return Object.assign({ id: doc.id }, doc.data()); });
+            inventory.sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || "")); });
+            renderInventory();
+            updateStats();
+          }, function (error) {
+            console.error("Inventory listener failed:", error);
+            showNotice(appNotice, "Alaabta lama soo rari karin. Hubi Firestore Rules-ka iyo internet-ka.", "error");
+          }),
+          db.collection("requests").onSnapshot(function (snapshot) {
+            requests = snapshot.docs.map(function (doc) { return Object.assign({ id: doc.id }, doc.data()); });
+            requests.sort(function (a, b) { return timestampValue(b.createdAt) - timestampValue(a.createdAt); });
+            renderRequests();
+            updateStats();
+          }, function (error) {
+            console.error("Requests listener failed:", error);
+            showNotice(appNotice, "Dalabaadka lama soo rari karin. Hubi in Firestore Rules-ku UID-ga admin-ka oggol yihiin.", "error");
+          }),
+          db.collection("certificates").onSnapshot(function (snapshot) {
+            certificates = snapshot.docs.map(function (doc) { return Object.assign({ id: doc.id }, doc.data()); });
+            certificates.sort(function (a, b) { return String(b.issuedAt || "").localeCompare(String(a.issuedAt || "")); });
+            renderCertificates();
+            updateStats();
+          }, function (error) {
+            console.error("Certificates listener failed:", error);
+            showNotice(appNotice, "Shahaadooyinka lama soo rari karin. Hubi Firestore Rules-ka.", "error");
+          })
+        ];
+      }
+
+      function stopListeners() {
+        unsubscribe.forEach(function (stop) { stop(); });
+        unsubscribe = [];
+      }
+
+      function safeImageUrl(value) {
+        if (!value) return "";
+        var source = String(value).trim();
+        if (/^https?:\/\//i.test(source) || /^data:image\/(webp|png|jpeg);base64,/i.test(source) || /^(?:\.\/|\/)?assets\/[a-z0-9 _./%-]+\.(?:png|jpe?g|webp|gif)$/i.test(source)) return source;
+        return "";
+      }
+
+      function renderInventory() {
+        var body = document.getElementById("inventory-list");
+        body.replaceChildren();
+        document.getElementById("inventory-empty").hidden = inventory.length > 0;
+        var hasStarterCatalog = inventory.some(isStarterCatalogItem);
+        var hasUnpublishedStarterItems = inventory.some(function (item) {
+          return isStarterCatalogItem(item) && item.active !== true;
+        });
+        var photoLessToyotas = inventory.filter(function (item) {
+          return (item.type === "sale" || item.type === "rental")
+            && /^Toyota(?:\s|$)/i.test(String(item.name || ""))
+            && !String(item.image || "").trim();
+        }).length;
+        document.getElementById("seed-catalog").hidden = hasStarterCatalog;
+        document.getElementById("publish-starter-catalog").hidden = !hasUnpublishedStarterItems;
+        var replaceToyotasButton = document.getElementById("replace-photo-less-toyotas");
+        replaceToyotasButton.hidden = photoLessToyotas === 0;
+        replaceToyotasButton.textContent = "Beddel Toyota-yada sawir la'aanta ah (" + photoLessToyotas + ")";
+        inventory.forEach(function (item) {
+          var row = document.createElement("tr");
+          var titleCell = document.createElement("td");
+          var titleWrap = document.createElement("div");
+          titleWrap.className = "row-title";
+          var image = document.createElement("img");
+          image.alt = "";
+          image.loading = "lazy";
+          image.src = safeImageUrl(item.image) || "./assets/scren%20logo.jpeg";
+          var title = document.createElement("div");
+          var strong = document.createElement("strong");
+          strong.textContent = escapeText(item.name);
+          var small = document.createElement("small");
+          small.textContent = escapeText(item.tag || item.description || "");
+          title.append(strong, small);
+          titleWrap.append(image, title);
+          titleCell.appendChild(titleWrap);
+          row.appendChild(titleCell);
+          addCell(row, labelForType(item.type));
+          addCell(row, "$" + Number(item.price || 0).toLocaleString("en-US"));
+          addCell(row, item.location || "—");
+          var statusCell = document.createElement("td");
+          var status = document.createElement("span");
+          status.className = "pill " + (item.active === false ? "inactive" : "active");
+          status.textContent = item.active === false
+            ? (item.starterDraft ? "Qiyaas · qarsoon" : "Qarsoon")
+            : (item.featured ? "Bogga hore" : "Firfircoon");
+          statusCell.appendChild(status);
+          row.appendChild(statusCell);
+          var actions = document.createElement("td");
+          var actionWrap = document.createElement("div");
+          actionWrap.className = "row-actions";
+          addButton(actionWrap, "Wax ka beddel", "button secondary small", function () { editInventory(item); });
+          addButton(actionWrap, "Tirtir", "button danger small", function () { deleteInventory(item); });
+          actions.appendChild(actionWrap);
+          row.appendChild(actions);
+          body.appendChild(row);
+        });
+      }
+
+      function renderRequests() {
+        var body = document.getElementById("requests-list");
+        body.replaceChildren();
+        document.getElementById("requests-empty").hidden = requests.length > 0;
+        requests.forEach(function (request) {
+          var row = document.createElement("tr");
+          var customer = document.createElement("td");
+          var customerName = document.createElement("strong");
+          customerName.textContent = String(request.customerName || "");
+          var phone = document.createElement("div");
+          phone.textContent = String(request.phone || "");
+          customer.append(customerName, phone);
+          row.appendChild(customer);
+          addCell(row, labelForType(request.type) + (request.itemTitle ? ": " + String(request.itemTitle) : ""));
+          var detail = document.createElement("td");
+          var message = String(request.message || "");
+          var messageText = document.createElement("p");
+          messageText.className = "request-message" + (message.length > 120 ? " is-collapsed" : "");
+          messageText.textContent = message || "—";
+          detail.appendChild(messageText);
+          if (message.length > 120) {
+            var detailToggle = document.createElement("button");
+            detailToggle.type = "button";
+            detailToggle.className = "request-detail-toggle";
+            detailToggle.setAttribute("aria-expanded", "false");
+            detailToggle.textContent = "Read more";
+            detailToggle.addEventListener("click", function () {
+              var expanded = detailToggle.getAttribute("aria-expanded") === "true";
+              detailToggle.setAttribute("aria-expanded", String(!expanded));
+              messageText.classList.toggle("is-collapsed", expanded);
+              detailToggle.textContent = expanded ? "Read more" : "Show less";
+            });
+            detail.appendChild(detailToggle);
+          }
+          var requestMeta = [request.location, request.date, request.days].filter(Boolean).join(" · ");
+          if (requestMeta) {
+            var meta = document.createElement("small");
+            meta.className = "request-meta";
+            meta.textContent = requestMeta;
+            detail.appendChild(meta);
+          }
+          row.appendChild(detail);
+          addCell(row, formatDate(request.createdAt));
+          var statusCell = document.createElement("td");
+          var serviceStatus = document.createElement("div");
+          serviceStatus.className = "request-service";
+          var isServed = request.status === "completed";
+          var serviceLabel = document.createElement("span");
+          serviceLabel.className = "request-service-status " + (isServed ? "served" : "not-served");
+          serviceLabel.textContent = isServed ? "Served" : "Not served";
+          serviceStatus.appendChild(serviceLabel);
+          if (!isServed) {
+            var markServedButton = document.createElement("button");
+            markServedButton.type = "button";
+            markServedButton.className = "button request-mark-served";
+            markServedButton.textContent = "Mark as served";
+            markServedButton.addEventListener("click", async function () {
+              markServedButton.disabled = true;
+              try {
+                await db.collection("requests").doc(request.id).update({
+                  status: "completed",
+                  updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                showNotice(appNotice, "Request marked as served.", "success");
+              } catch (error) {
+                console.error("Request service status update failed:", error);
+                showNotice(appNotice, "Could not update this request. Check the connection and Firestore Rules.", "error");
+              } finally {
+                markServedButton.disabled = false;
+              }
+            });
+            serviceStatus.appendChild(markServedButton);
+          }
+          statusCell.appendChild(serviceStatus);
+          row.appendChild(statusCell);
+          var actionCell = document.createElement("td");
+          addButton(actionCell, "Tirtir", "button danger small", async function () {
+            if (!window.confirm("Ma hubtaa inaad tirtirayso codsigan?")) return;
+            try {
+              await db.collection("requests").doc(request.id).delete();
+              showNotice(appNotice, "Codsiga waa la tirtiray.", "success");
+            } catch (error) {
+              console.error("Request delete failed:", error);
+              showNotice(appNotice, "Codsiga lama tirtiri karin.", "error");
+            }
+          });
+          row.appendChild(actionCell);
+          body.appendChild(row);
+        });
+      }
+
+      function renderCertificates() {
+        var body = document.getElementById("certificates-list");
+        body.replaceChildren();
+        document.getElementById("certificates-empty").hidden = certificates.length > 0;
+        certificates.forEach(function (certificate) {
+          var row = document.createElement("tr");
+          addCell(row, certificate.id);
+          addCell(row, certificate.studentName);
+          addCell(row, certificate.courseName);
+          addCell(row, certificate.issuedAt);
+          var status = document.createElement("td");
+          var pill = document.createElement("span");
+          pill.className = "pill " + (certificate.active ? "active" : "inactive");
+          pill.textContent = certificate.active ? "Ansax" : "La joojiyey";
+          status.appendChild(pill);
+          row.appendChild(status);
+          var actions = document.createElement("td");
+          addButton(actions, "Wax ka beddel", "button secondary small", function () { editCertificate(certificate); });
+          addButton(actions, "Tirtir", "button danger small", async function () {
+            if (!window.confirm("Ma hubtaa inaad tirtirayso shahaadadan?")) return;
+            try {
+              await db.collection("certificates").doc(certificate.id).delete();
+              showNotice(appNotice, "Shahaadada waa la tirtiray.", "success");
+            } catch (error) {
+              console.error("Certificate delete failed:", error);
+              showNotice(appNotice, "Shahaadada lama tirtiri karin.", "error");
+            }
+          });
+          row.appendChild(actions);
+          body.appendChild(row);
+        });
+      }
+
+      function updateItemFields() {
+        var type = document.getElementById("item-type").value;
+        document.querySelectorAll(".vehicle-field").forEach(function (field) {
+          field.hidden = type !== "sale" && type !== "rental";
+        });
+        document.querySelectorAll(".rental-field").forEach(function (field) { field.hidden = type !== "rental"; });
+        document.querySelectorAll(".duration-field").forEach(function (field) { field.hidden = type !== "rental" && type !== "course"; });
+      }
+
+      function resetInventoryForm() {
+        document.getElementById("inventory-form").reset();
+        document.getElementById("inventory-id").value = "";
+        document.getElementById("item-active").checked = false;
+        document.getElementById("item-featured").checked = false;
+        document.getElementById("item-data-verified").checked = false;
+        document.getElementById("item-location").value = "Hargeysa, Somaliland";
+        document.getElementById("inventory-form-title").textContent = "Ku dar xog cusub";
+        document.getElementById("save-inventory").textContent = "Kaydi";
+        document.getElementById("cancel-inventory-edit").hidden = true;
+        imageZoomBase = "";
+        imageZoomRenderToken += 1;
+        document.getElementById("image-cropper").hidden = true;
+        document.getElementById("image-zoom-controls").hidden = true;
+        document.getElementById("image-preview").style.transform = "";
+        document.getElementById("image-preview").removeAttribute("src");
+        document.getElementById("image-zoom").value = "100";
+        document.getElementById("image-zoom-value").textContent = "100%";
+        updateItemFields();
+      }
+
+      function editInventory(item) {
+        document.getElementById("inventory-id").value = item.id;
+        document.getElementById("item-type").value = item.type || "sale";
+        document.getElementById("item-name").value = item.name || "";
+        document.getElementById("item-price").value = item.price || 0;
+        document.getElementById("item-tag").value = item.tag || "";
+        document.getElementById("item-location").value = item.location || "Hargeysa, Somaliland";
+        document.getElementById("item-description").value = item.description || "";
+        document.getElementById("item-image-url").value = safeImageUrl(item.image);
+        document.getElementById("item-year").value = item.year || "";
+        document.getElementById("item-vehicle-type").value = item.vehicleType || "";
+        document.getElementById("item-mileage").value = item.mileage || "";
+        document.getElementById("item-fuel").value = item.fuel || "";
+        document.getElementById("item-transmission").value = item.transmission || "";
+        document.getElementById("item-seats").value = item.seats || "";
+        document.getElementById("item-duration").value = item.duration || "";
+        document.getElementById("item-active").checked = item.active !== false;
+        document.getElementById("item-featured").checked = Boolean(item.featured);
+        document.getElementById("item-data-verified").checked = item.verified === true;
+        document.getElementById("inventory-form-title").textContent = "Wax ka beddel xogta";
+        document.getElementById("save-inventory").textContent = "Cusboonaysii";
+        document.getElementById("cancel-inventory-edit").hidden = false;
+        var preview = document.getElementById("image-preview");
+        var imageSource = safeImageUrl(item.image);
+        imageZoomBase = /^data:image\/(webp|png|jpeg);base64,/i.test(imageSource) ? imageSource : "";
+        imageZoomRenderToken += 1;
+        document.getElementById("image-zoom").value = "100";
+        document.getElementById("image-zoom-value").textContent = "100%";
+        if (imageSource) {
+          preview.src = imageSource;
+          preview.style.transform = "";
+          document.getElementById("image-cropper").hidden = false;
+          document.getElementById("image-zoom-controls").hidden = !imageZoomBase;
+        } else {
+          preview.removeAttribute("src");
+          document.getElementById("image-cropper").hidden = true;
+          document.getElementById("image-zoom-controls").hidden = true;
+        }
+        updateItemFields();
+        document.getElementById("inventory-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function deleteInventory(item) {
+        if (!window.confirm("Ma hubtaa inaad tirtirayso " + item.name + "?")) return;
+        try {
+          await db.collection("inventory").doc(item.id).delete();
+          showNotice(appNotice, "Xogta waa la tirtiray.", "success");
+        } catch (error) {
+          console.error("Inventory delete failed:", error);
+          showNotice(appNotice, "Xogta lama tirtiri karin.", "error");
+        }
+      }
+
+      function readCompressedImage(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file || !file.type.startsWith("image/")) {
+            reject(new Error("Dooro fayl sawir ah."));
+            return;
+          }
+          if (file.size > 8 * 1024 * 1024) {
+            reject(new Error("Sawirku wuu ka weyn yahay 8 MB; yaree ka hor intaadan gelin."));
+            return;
+          }
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error("Sawirka lama akhrin karin.")); };
+          reader.onload = function () {
+            var image = new Image();
+            image.onerror = function () { reject(new Error("Faylka sawirka lama furi karin.")); };
+            image.onload = function () {
+              var canvas = document.createElement("canvas");
+              var scale = Math.min(1, 1000 / Math.max(image.width, image.height));
+              canvas.width = Math.max(1, Math.round(image.width * scale));
+              canvas.height = Math.max(1, Math.round(image.height * scale));
+              canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+              try {
+                resolve(compressCanvas(canvas));
+              } catch (error) {
+                reject(error);
+              }
+            };
+            image.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function compressCanvas(canvas) {
+        var quality = 0.78;
+        var dataUrl = canvas.toDataURL("image/webp", quality);
+        while (dataUrl.length > 650000 && quality > 0.42) {
+          quality -= 0.08;
+          dataUrl = canvas.toDataURL("image/webp", quality);
+        }
+        if (dataUrl.length > 650000) throw new Error("Sawirka weli wuu weyn yahay; dooro sawir ka yar.");
+        return dataUrl;
+      }
+
+      function cropImageToZoom(source, zoom) {
+        return new Promise(function (resolve, reject) {
+          var image = new Image();
+          image.onerror = function () { reject(new Error("Sawirka lama hagaajin karin.")); };
+          image.onload = function () {
+            var canvas = document.createElement("canvas");
+            canvas.width = 1000;
+            canvas.height = 750;
+            var context = canvas.getContext("2d");
+            if (!context) {
+              reject(new Error("Sawirka lama diyaarin karin browser-kan."));
+              return;
+            }
+            context.fillStyle = "#ffffff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            var scale = Math.max(canvas.width / image.width, canvas.height / image.height) * zoom;
+            var width = image.width * scale;
+            var height = image.height * scale;
+            context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+            try {
+              resolve(compressCanvas(canvas));
+            } catch (error) {
+              reject(error);
+            }
+          };
+          image.src = source;
+        });
+      }
+
+      async function renderZoomedImage() {
+        if (!imageZoomBase) return;
+        var token = ++imageZoomRenderToken;
+        var zoom = Number(document.getElementById("image-zoom").value) / 100;
+        try {
+          var dataUrl = await cropImageToZoom(imageZoomBase, zoom);
+          if (token !== imageZoomRenderToken) return;
+          document.getElementById("item-image-url").value = dataUrl;
+          var preview = document.getElementById("image-preview");
+          preview.src = dataUrl;
+          preview.style.transform = "";
+        } catch (error) {
+          if (token === imageZoomRenderToken) showNotice(appNotice, error.message, "error");
+        }
+      }
+
+      document.getElementById("item-image-file").addEventListener("change", async function (event) {
+        var file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          imageZoomBase = await readCompressedImage(file);
+          document.getElementById("image-cropper").hidden = false;
+          document.getElementById("image-zoom-controls").hidden = false;
+          document.getElementById("image-zoom").value = "100";
+          document.getElementById("image-zoom-value").textContent = "100%";
+          await renderZoomedImage();
+        } catch (error) {
+          showNotice(appNotice, error.message, "error");
+        }
+      });
+
+      document.getElementById("image-zoom").addEventListener("input", function (event) {
+        var zoom = Number(event.target.value) / 100;
+        document.getElementById("image-zoom-value").textContent = event.target.value + "%";
+        document.getElementById("image-preview").style.transform = "scale(" + zoom + ")";
+      });
+      document.getElementById("image-zoom").addEventListener("change", renderZoomedImage);
+
+      document.getElementById("item-image-url").addEventListener("input", function (event) {
+        var preview = document.getElementById("image-preview");
+        var source = safeImageUrl(event.target.value);
+        if (!source) {
+          imageZoomBase = "";
+          imageZoomRenderToken += 1;
+          document.getElementById("image-cropper").hidden = true;
+          document.getElementById("image-zoom-controls").hidden = true;
+          preview.removeAttribute("src");
+          preview.style.transform = "";
+          return;
+        }
+        imageZoomBase = /^data:image\/(webp|png|jpeg);base64,/i.test(source) ? source : "";
+        imageZoomRenderToken += 1;
+        document.getElementById("image-cropper").hidden = false;
+        document.getElementById("image-zoom-controls").hidden = !imageZoomBase;
+        preview.src = source;
+        preview.style.transform = "";
+      });
+
+      document.getElementById("inventory-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = document.getElementById("save-inventory");
+        var id = document.getElementById("inventory-id").value;
+        var previous = inventory.find(function (item) { return item.id === id; });
+        var image = safeImageUrl(document.getElementById("item-image-url").value);
+        var active = document.getElementById("item-active").checked;
+        var verified = document.getElementById("item-data-verified").checked;
+        if (active && !verified) {
+          showNotice(appNotice, "Ka hor daabacaadda, xaqiiji xogta iyo qiimaha. Sawirka hadda ama mar dambe ayaad ku dari kartaa.", "error");
+          return;
+        }
+        setBusy(button, true, "Waa la kaydinayaa...");
+        var data = {
+          type: document.getElementById("item-type").value,
+          name: document.getElementById("item-name").value.trim(),
+          price: Number(document.getElementById("item-price").value),
+          tag: document.getElementById("item-tag").value.trim(),
+          location: document.getElementById("item-location").value.trim(),
+          description: document.getElementById("item-description").value.trim(),
+          image: image,
+          year: Number(document.getElementById("item-year").value) || null,
+          vehicleType: document.getElementById("item-vehicle-type").value.trim(),
+          mileage: Number(document.getElementById("item-mileage").value) || null,
+          fuel: document.getElementById("item-fuel").value.trim(),
+          transmission: document.getElementById("item-transmission").value.trim(),
+          seats: Number(document.getElementById("item-seats").value) || null,
+          duration: document.getElementById("item-duration").value.trim(),
+          active: active,
+          featured: document.getElementById("item-featured").checked,
+          verified: verified,
+          starterDraft: Boolean(previous && previous.starterDraft && !verified),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        if (!previous) data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+        try {
+          if (id) await db.collection("inventory").doc(id).update(data);
+          else await db.collection("inventory").add(data);
+          resetInventoryForm();
+          showNotice(appNotice, "Xogta Firestore ayaa lagu kaydiyey.", "success");
+        } catch (error) {
+          console.error("Inventory save failed:", error);
+          var errorCode = error && error.code ? " (" + error.code + ")" : "";
+          showNotice(appNotice, "Xogta lama kaydin" + errorCode + ". Hubi internet-ka iyo Firestore Rules-ka.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      document.getElementById("item-type").addEventListener("change", updateItemFields);
+      document.getElementById("cancel-inventory-edit").addEventListener("click", resetInventoryForm);
+      document.getElementById("seed-catalog").addEventListener("click", async function (event) {
+        var button = event.currentTarget;
+        var starterCatalog = window.SAHAN_STARTER_CATALOG;
+        if (!Array.isArray(starterCatalog) || starterCatalog.length !== 67) {
+          showNotice(appNotice, "Liiska bilowga lama heli karo ama xogtiisu ma dhammaystirna.", "error");
+          return;
+        }
+        if (!window.confirm("Ma ku dartaa 67 liis oo tusaale-qiyaas ah? Dhammaantood sawir ma leh, way qarsoomayaan, mana aha kayd ama qiime la xaqiijiyey.")) return;
+        setBusy(button, true, "Liiska waa la diyaarinayaa...");
+        try {
+          var currentItems = await db.collection("inventory").get();
+          if (currentItems.docs.some(function (doc) { return doc.id.indexOf("starter-") === 0; })) {
+            showNotice(appNotice, "Liiska bilowga mar hore ayaa inventory-ga ku jira.", "error");
+            return;
+          }
+          var batch = db.batch();
+          var timestamp = firebase.firestore.FieldValue.serverTimestamp();
+          starterCatalog.forEach(function (item) {
+            var reference = db.collection("inventory").doc(item.id);
+            var data = Object.assign({}, item, { createdAt: timestamp, updatedAt: timestamp });
+            batch.set(reference, data);
+          });
+          await batch.commit();
+          showNotice(appNotice, "67 liis oo qarsoon ayaa lagu daray: 30 iib, 20 kiro, 15 agab iyo 2 koorso. Ku dar sawirkaaga, xaqiiji xogta, dabadeed daabac.", "success");
+        } catch (error) {
+          console.error("Starter catalog import failed:", error);
+          showNotice(appNotice, "Liiska bilowga lama darin. Hubi internet-ka, Firestore Rules-ka iyo quota-ga Firebase.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      function verifiedStarterDescription(item) {
+        if (item.type === "sale") return "Faahfaahinta gaadhiga iyo xaaladdiisa kala xiriir SAHAN AUTO CAR.";
+        if (item.type === "rental") return "Nala soo xiriir si aad u xaqiijiso waqtiga la heli karo iyo shuruudaha kirada.";
+        if (item.type === "accessory") return "Nala soo xiriir si aad u xaqiijiso nooca iyo ku habboonaanta gaadhigaaga.";
+        return String(item.description || "")
+          .replace(/ Qiimaha iyo jadwalku waa qiyaas; xaqiiji ka hor daabacaadda\.$/, "");
+      }
+
+      document.getElementById("publish-starter-catalog").addEventListener("click", async function (event) {
+        var button = event.currentTarget;
+        setBusy(button, true, "Liisaska waa la daabacayaa...");
+        var publishedCount = 0;
+        try {
+          var snapshot = await db.collection("inventory").get();
+          var drafts = snapshot.docs.filter(function (doc) {
+            return doc.id.indexOf("starter-") === 0 && doc.data().active !== true;
+          });
+          if (!drafts.length) {
+            showNotice(appNotice, "Ma jiraan liis bilow ah oo qarsoon oo la daabacayo.", "error");
+            return;
+          }
+          if (!window.confirm("Ma daabacaa " + drafts.length + " liis oo aad xaqiijisay? Waxaa loo diri doonaa kooxo 10 ah; sawirrada waad ku dari kartaa mar dambe.")) return;
+          for (var start = 0; start < drafts.length; start += 10) {
+            var group = drafts.slice(start, start + 10);
+            var batch = db.batch();
+            group.forEach(function (doc) {
+              var item = doc.data();
+              batch.update(doc.ref, {
+                active: true,
+                verified: true,
+                starterDraft: false,
+                tag: "",
+                description: verifiedStarterDescription(item),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+            });
+            await batch.commit();
+            publishedCount += group.length;
+            showNotice(appNotice, "Waxaa la daabacay " + publishedCount + " / " + drafts.length + " liis...", "success");
+          }
+          showNotice(appNotice, publishedCount + " liis ayaa la daabacay 10-10. Sawirrada waad ku dari kartaa mar dambe.", "success");
+        } catch (error) {
+          console.error("Starter catalog publish failed:", error);
+          var errorCode = error && error.code ? " (" + error.code + ")" : "";
+          showNotice(appNotice, publishedCount + " liis ayaa hore u gudbay; inta kale lama daabicin" + errorCode + ". Dib u eeg Rules-ka iyo internet-ka.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      document.getElementById("replace-photo-less-toyotas").addEventListener("click", async function (event) {
+        var button = event.currentTarget;
+        var replacements = {
+          "sale|4x4": ["Mitsubishi Pajero", "Nissan Armada"],
+          "sale|Pickup": ["Ford Ranger Double Cab", "Mitsubishi L200 Single Cab"],
+          "sale|SUV": ["Hyundai Santa Fe", "Kia Sorento", "Ford Edge"],
+          "sale|Hatchback": ["Honda Jazz"],
+          "sale|Sedan": ["Hyundai Elantra", "Nissan Altima", "Honda Accord", "Kia K5", "Mitsubishi Galant"],
+          "sale|Minivan": ["Honda Odyssey", "Kia Carnival"],
+          "sale|MPV": ["Mitsubishi Xpander", "Honda Freed"],
+          "sale|Van": ["Nissan Urvan"],
+          "sale|Truck": ["Mitsubishi Fuso Canter"],
+          "rental|4x4": ["Mitsubishi Pajero", "Nissan Armada"],
+          "rental|Pickup": ["Ford Ranger Double Cab"],
+          "rental|SUV": ["Ford Edge", "Hyundai Santa Fe", "Kia Sorento"],
+          "rental|Hatchback": ["Honda Jazz"],
+          "rental|Sedan": ["Hyundai Elantra", "Nissan Altima", "Honda Accord", "Kia K5", "Mitsubishi Galant"],
+          "rental|Minivan": ["Honda Odyssey", "Kia Carnival"],
+          "rental|MPV": ["Mitsubishi Xpander", "Honda Freed"],
+          "rental|Van": ["Nissan Urvan"]
+        };
+        if (!window.confirm("Ma beddelaa Toyota-yada sawir la'aanta ah oo aan ka dhigaa noocyo ka socda 6 shirkadood: Nissan, Honda, Hyundai, Ford, Kia iyo Mitsubishi? Magaca keliya ayaa is beddelaya; sawirrada leh iyo xogta kale lama taabanayo. Hubi in moodooyinkan iyo qiimayaashoodu ku habboon yihiin kaydkaaga ka hor intaadan sii wadin.")) return;
+        setBusy(button, true, "Magacyada waa la cusboonaysiinayaa...");
+        var updatedCount = 0;
+        try {
+          var snapshot = await db.collection("inventory").get();
+          var indexes = {};
+          var updates = [];
+          snapshot.docs.forEach(function (doc) {
+            var item = doc.data();
+            if ((item.type !== "sale" && item.type !== "rental")
+                || !/^Toyota(?:\s|$)/i.test(String(item.name || ""))
+                || String(item.image || "").trim()) return;
+            var key = item.type + "|" + String(item.vehicleType || "");
+            var choices = replacements[key];
+            var index = indexes[key] || 0;
+            if (!choices || !choices[index]) return;
+            indexes[key] = index + 1;
+            updates.push({ ref: doc.ref, name: choices[index] });
+          });
+          if (!updates.length) {
+            showNotice(appNotice, "Toyota sawir la'aan ah oo la beddeli karo lama helin.", "success");
+            return;
+          }
+          for (var start = 0; start < updates.length; start += 10) {
+            var batch = db.batch();
+            updates.slice(start, start + 10).forEach(function (entry) {
+              batch.update(entry.ref, {
+                name: entry.name,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+            });
+            await batch.commit();
+            updatedCount += Math.min(10, updates.length - start);
+          }
+          showNotice(appNotice, updatedCount + " Toyota oo sawir la'aan ah magacooda oo keliya ayaa loo beddelay noocyo kala duwan. Xogta kale iyo kuwa sawirka leh lama taaban.", "success");
+        } catch (error) {
+          console.error("Photo-less Toyota replacement failed:", error);
+          var errorCode = error && error.code ? " (" + error.code + ")" : "";
+          showNotice(appNotice, updatedCount + " magac ayaa la beddelay; inta kale way istaagtay" + errorCode + ". Dib u eeg internet-ka iyo Rules-ka.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      function resetCertificateForm() {
+        document.getElementById("certificate-form").reset();
+        document.getElementById("certificate-original-id").value = "";
+        document.getElementById("certificate-active").checked = true;
+        document.getElementById("certificate-id").disabled = false;
+        document.getElementById("certificate-form-title").textContent = "Ku dar shahaado";
+        document.getElementById("cancel-certificate-edit").hidden = true;
+      }
+
+      function editCertificate(certificate) {
+        document.getElementById("certificate-original-id").value = certificate.id;
+        document.getElementById("certificate-id").value = certificate.id;
+        document.getElementById("certificate-id").disabled = true;
+        document.getElementById("certificate-name").value = certificate.studentName || "";
+        document.getElementById("certificate-course").value = certificate.courseName || "";
+        document.getElementById("certificate-date").value = certificate.issuedAt || "";
+        document.getElementById("certificate-active").checked = Boolean(certificate.active);
+        document.getElementById("certificate-form-title").textContent = "Wax ka beddel shahaadada";
+        document.getElementById("cancel-certificate-edit").hidden = false;
+        document.getElementById("certificate-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      document.getElementById("certificate-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var button = event.submitter || event.currentTarget.querySelector("button[type=submit]");
+        var certificateId = document.getElementById("certificate-id").value.trim().toUpperCase();
+        var originalId = document.getElementById("certificate-original-id").value;
+        var data = {
+          studentName: document.getElementById("certificate-name").value.trim(),
+          courseName: document.getElementById("certificate-course").value.trim(),
+          issuedAt: document.getElementById("certificate-date").value,
+          active: document.getElementById("certificate-active").checked,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+        setBusy(button, true, "Waa la kaydinayaa...");
+        try {
+          await db.collection("certificates").doc(originalId || certificateId).set(Object.assign(
+            originalId ? {} : { createdAt: firebase.firestore.FieldValue.serverTimestamp() },
+            data
+          ), { merge: Boolean(originalId) });
+          resetCertificateForm();
+          showNotice(appNotice, "Diiwaanka shahaadada waa la kaydiyey.", "success");
+        } catch (error) {
+          console.error("Certificate save failed:", error);
+          showNotice(appNotice, "Shahaadada lama kaydin. Hubi ID-ga iyo Firestore Rules-ka.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+      document.getElementById("cancel-certificate-edit").addEventListener("click", resetCertificateForm);
+
+      function showPanel(name) {
+        ["inventory", "requests", "certificates", "backup"].forEach(function (panelName) {
+          var selected = panelName === name;
+          document.getElementById("panel-" + panelName).hidden = !selected;
+          document.getElementById("tab-" + panelName).setAttribute("aria-selected", String(selected));
+        });
+      }
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () { showPanel(tab.id.replace("tab-", "")); });
+      });
+
+      function serializeValue(value) {
+        if (value && typeof value.toDate === "function") return value.toDate().toISOString();
+        return value;
+      }
+
+      async function downloadBackup() {
+        var button = document.getElementById("download-backup");
+        setBusy(button, true, "Backup ayaa la diyaarinayaa...");
+        try {
+          var names = ["inventory", "requests", "certificates"];
+          var snapshots = await Promise.all(names.map(function (name) { return db.collection(name).get(); }));
+          var backup = { format: "sahan-autocar-backup", version: 1, exportedAt: new Date().toISOString() };
+          names.forEach(function (name, index) {
+            backup[name] = snapshots[index].docs.map(function (doc) {
+              var record = Object.assign({ id: doc.id }, doc.data());
+              Object.keys(record).forEach(function (key) { record[key] = serializeValue(record[key]); });
+              return record;
+            });
+          });
+          var blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+          var link = document.createElement("a");
+          var objectUrl = URL.createObjectURL(blob);
+          link.href = objectUrl;
+          link.download = "sahan-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+          link.click();
+          window.setTimeout(function () { URL.revokeObjectURL(objectUrl); }, 1000);
+          showNotice(appNotice, "Backup-ka waa la soo dejiyey.", "success");
+        } catch (error) {
+          console.error("Backup export failed:", error);
+          showNotice(appNotice, "Backup lama samayn karin. Hubi Firestore Rules-ka iyo internet-ka.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      document.getElementById("download-backup").addEventListener("click", downloadBackup);
+      document.getElementById("backup-file").addEventListener("change", function (event) {
+        selectedBackup = event.target.files && event.target.files[0] || null;
+        document.getElementById("restore-backup").disabled = !selectedBackup;
+      });
+
+      function validateBackupRecord(record) {
+        return record && typeof record.id === "string" && /^[A-Za-z0-9_-]{1,150}$/.test(record.id);
+      }
+
+      async function writeBackupCollection(name, records) {
+        for (var start = 0; start < records.length; start += 400) {
+          var batch = db.batch();
+          records.slice(start, start + 400).forEach(function (record) {
+            var data = Object.assign({}, record);
+            delete data.id;
+            if (name === "inventory") {
+              data.location = typeof data.location === "string" && data.location.trim().length >= 2
+                ? data.location.trim()
+                : "Hargeysa, Somaliland";
+              data.verified = data.verified === true;
+              data.image = typeof data.image === "string" ? data.image : "";
+              if (data.active === true && (!data.verified || !data.image.trim())) data.active = false;
+            }
+            batch.set(db.collection(name).doc(record.id), data, { merge: true });
+          });
+          await batch.commit();
+        }
+      }
+
+      document.getElementById("restore-backup").addEventListener("click", async function (event) {
+        if (!selectedBackup || !window.confirm("Soo-celintu waxay ku dari ama cusboonaysiin doontaa xogta ku jirta faylka. Ma sii wadnaa?")) return;
+        var button = event.currentTarget;
+        setBusy(button, true, "Xogta waa la soo celinayaa...");
+        try {
+          var backup = JSON.parse(await selectedBackup.text());
+          var collections = ["inventory", "requests", "certificates"];
+          if (!backup || backup.format !== "sahan-autocar-backup" || backup.version !== 1 ||
+              collections.some(function (name) { return !Array.isArray(backup[name]); })) {
+            throw new Error("Qaabka backup-ka lama aqoonsan.");
+          }
+          collections.forEach(function (name) {
+            if (!backup[name].every(validateBackupRecord)) throw new Error("Backup-ka qaybta " + name + " xog khaldan ayuu leeyahay.");
+          });
+          for (var i = 0; i < collections.length; i += 1) {
+            await writeBackupCollection(collections[i], backup[collections[i]]);
+          }
+          showNotice(appNotice, "Backup-ka waa la soo celiyey. Xogta hore ee aan faylka ku jirin lama tirtirin.", "success");
+        } catch (error) {
+          console.error("Backup restore failed:", error);
+          showNotice(appNotice, "Soo-celintu way istaagtay: " + error.message + ". Qaybo hore ayaa laga yaabaa inay hore u galeen; hubi liisaska ka hor intaadan mar kale isku dayin.", "error");
+        } finally {
+          setBusy(button, false);
+        }
+      });
+
+      document.getElementById("login-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        hideNotice(loginNotice);
+        setBusy(loginButton, true, "Waa la gelinayaa...");
+        try {
+          await auth.signInWithEmailAndPassword(
+            document.getElementById("login-email").value.trim(),
+            document.getElementById("login-password").value
+          );
+        } catch (error) {
+          console.error("Admin sign-in failed:", error);
+          showNotice(loginNotice, "Gelitaanku wuu fashilmay. Hubi email/password-ka iyo in Email/Password la daaray.", "error");
+        } finally {
+          setBusy(loginButton, false);
+        }
+      });
+
+      document.getElementById("reset-password").addEventListener("click", async function () {
+        var email = document.getElementById("login-email").value.trim();
+        if (!email) {
+          showNotice(loginNotice, "Marka hore geli email-kaaga, kadib taabo dib-u-dejinta.", "error");
+          document.getElementById("login-email").focus();
+          return;
+        }
+        try {
+          await auth.sendPasswordResetEmail(email);
+          showNotice(loginNotice, "Haddii email-ku ku jiro Firebase Authentication, link dib-u-dejin ah ayaa loo diray.", "success");
+        } catch (error) {
+          console.error("Password reset email failed:", error);
+          showNotice(loginNotice, "Link-ga dib-u-dejinta lama diri karin. Hubi email-ka iyo Auth settings-ka.", "error");
+        }
+      });
+
+      document.getElementById("sign-out").addEventListener("click", function () {
+        auth.signOut().catch(function (error) {
+          console.error("Admin sign-out failed:", error);
+          showNotice(appNotice, "Ka bixitaanka waa fashilmay.", "error");
+        });
+      });
+
+      try {
+        if (!window.SAHAN_FIREBASE_CONFIG || !window.SAHAN_FIREBASE_CONFIG.projectId) {
+          throw new Error("Firebase web configuration lama helin.");
+        }
+        if (!firebase.apps.length) firebase.initializeApp(window.SAHAN_FIREBASE_CONFIG);
+        auth = firebase.auth();
+        db = firebase.firestore();
+        auth.onAuthStateChanged(async function (user) {
+          if (!user) {
+            stopListeners();
+            loginView.hidden = false;
+            adminView.hidden = true;
+            document.getElementById("sign-out").hidden = true;
+            document.getElementById("user-email").textContent = "";
+            return;
+          }
+          if (user.uid !== ADMIN_UID) {
+            showNotice(loginNotice, "Akoonkan looma oggola maamulka SAHAN.", "error");
+            auth.signOut().catch(function (error) {
+              console.error("Unauthorized account sign-out failed:", error);
+              showNotice(loginNotice, "Akoonkan looma oggola maamulka SAHAN, isla markaana si toos ah looma saari karin. Fadlan dib u cusboonaysii bogga.", "error");
+            });
+            return;
+          }
+          hideNotice(loginNotice);
+          loginView.hidden = true;
+          adminView.hidden = false;
+          document.getElementById("sign-out").hidden = false;
+          document.getElementById("user-email").textContent = user.email || "";
+          startListeners();
+        });
+      } catch (error) {
+        console.error("Firebase initialization failed:", error);
+        showNotice(loginNotice, "Firebase lama bilaabi karin. Hubi firebase-config.js iyo in Firebase SDK la soo raray.", "error");
+        loginView.hidden = false;
+      }
+
+      updateItemFields();
+      updateStats();
+    }());
+  </script>
+</body>
+</html>

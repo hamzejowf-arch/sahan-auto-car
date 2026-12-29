@@ -1,0 +1,3 @@
+/admin /management 301!
+/admin.html /management 301!
+/management /admin.html 200

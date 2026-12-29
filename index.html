@@ -1,0 +1,2182 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F2747">
+  <meta name="description" content="Buy or rent a car, find quality accessories, and learn to drive with SAHAN AUTO CAR.">
+  <link rel="icon" href="data:,">
+  <title>SAHAN AUTO CAR | Cars for every journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --primary: #0F2747;
+      --accent: #D97706;
+      --text: #0F172A;
+      --muted: #475569;
+      --navy: var(--primary);
+      --navy-dark: #0d213d;
+      --navy-light: #1e3a5f;
+      --orange: var(--accent);
+      --orange-dark: #B45309;
+      --ink: var(--text);
+      --line: var(--border);
+      --background: var(--bg);
+      --green: #16825e;
+      --shadow: 0 16px 42px rgb(15 39 71 / 9%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .container { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex: 0 0 auto;
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon.small { width: 15px; height: 15px; }
+    .icon.large { width: 23px; height: 23px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgb(15 39 71 / 8%);
+      background: rgb(255 255 255 / 96%);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner { position: relative; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; color: var(--navy); text-decoration: none; }
+    .brand-mark {
+      position: relative;
+      width: 72px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #dbe3ec;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--orange);
+      overflow: hidden;
+    }
+    .brand-logo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+    .brand-name { display: block; font: 800 16px/1.05 "Plus Jakarta Sans", sans-serif; letter-spacing: .035em; }
+    .brand-tag { display: block; margin-top: 4px; color: #8190a2; font-size: 9px; font-weight: 700; letter-spacing: .19em; }
+    .header-tools { min-width: 0; display: flex; flex: 1; align-items: center; gap: 8px; }
+    .header-shortcuts { min-width: 0; display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; }
+    .header-shortcut { min-width: 0; display: inline-flex; flex: 1; align-items: center; justify-content: center; gap: 10px; padding: 12px 10px; border-radius: 7px; color: var(--muted); font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .18s ease, color .18s ease; }
+    .header-shortcut .icon { width: 20px; height: 20px; color: var(--orange-dark); }
+    .header-shortcut:hover, .header-shortcut[aria-current="page"] { background: #fff7ed; color: var(--navy); }
+    .primary-nav {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(560px, calc(100vw - 30px));
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 15px;
+      background: linear-gradient(145deg, #102a4a 0%, #0b1f38 100%);
+      box-shadow: 0 22px 55px rgb(5 17 31 / 32%);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px) scale(.98);
+      transform-origin: top right;
+      transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+      visibility: hidden;
+    }
+    .primary-nav.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition-delay: 0s;
+      visibility: visible;
+    }
+    .nav-menu-heading { padding: 7px 11px 9px; border-bottom: 1px solid rgb(255 255 255 / 12%); color: #aebed0; font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 7px 0; }
+    .primary-nav a.nav-service-card {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      min-height: 92px;
+      padding: 7px;
+      border: 1px solid rgb(255 255 255 / 8%);
+      border-radius: 10px;
+      background: rgb(255 255 255 / 5%);
+      white-space: normal;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .primary-nav a.nav-service-card:hover,
+    .primary-nav a.nav-service-card[aria-current="page"] {
+      border-color: rgb(255 173 69 / 55%);
+      background: rgb(255 255 255 / 11%);
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+    .nav-service-thumb { width: 82px; height: 76px; display: block; overflow: hidden; border-radius: 7px; background: #1b3a5c; }
+    .nav-service-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .25s ease; }
+    .nav-service-card:hover .nav-service-thumb img { transform: scale(1.05); }
+    .nav-service-copy { min-width: 0; display: block; }
+    .nav-service-copy strong { display: block; color: #fff; font-size: 12px; line-height: 1.25; }
+    .nav-service-copy small { display: block; margin-top: 5px; color: #aebed0; font-size: 9px; line-height: 1.35; }
+    .primary-nav a {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      color: #e1e9f2;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease;
+    }
+    .primary-nav a:hover, .primary-nav a[aria-current="page"] { background: rgb(255 255 255 / 10%); color: #fff; }
+    .primary-nav a[aria-current="page"] { box-shadow: inset 2px 0 var(--orange); }
+    .nav-link-icon { width: 17px; height: 17px; color: #ffad45; }
+    .nav-menu-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 8px 5px 2px; border-top: 1px solid rgb(255 255 255 / 12%); color: #aebed0; font-size: 11px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 9px; padding: 4px 7px; border: 1px solid rgb(255 255 255 / 17%); border-radius: 7px; background: rgb(255 255 255 / 8%); color: #fff; font-size: 11px; font-weight: 700; }
+    .theme-toggle:hover { background: rgb(255 255 255 / 15%); }
+    .theme-toggle .icon { width: 15px; height: 15px; color: #ffc16f; }
+    .language-control { position: relative; flex: 0 0 auto; }
+    .language-toggle { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; border: 1px solid var(--navy); border-radius: 8px; background: var(--navy); color: #fff; }
+    .language-toggle:hover, .language-toggle[aria-expanded="true"] { border-color: var(--navy-light); background: var(--navy-light); }
+    .language-toggle .icon { width: 21px; height: 21px; }
+    .language-menu { position: absolute; z-index: 50; top: calc(100% + 8px); right: 0; width: 190px; padding: 8px; border: 1px solid #dbe3ec; border-radius: 9px; background: #fff; box-shadow: 0 12px 30px rgb(5 17 31 / 18%); }
+    .language-menu[hidden] { display: none; }
+    .language-menu-heading { display: block; padding: 7px 9px; color: #64748b; font-size: 11px; font-weight: 700; }
+    .language-menu button { width: 100%; padding: 9px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 13px; text-align: left; }
+    .language-menu button:hover, .language-menu button[aria-pressed="true"] { background: #fff7ed; color: var(--navy); }
+    .language-menu-attribution { display: block; margin: 5px 9px 3px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; text-decoration: none; }
+    .language-menu-attribution:hover { color: var(--orange-dark); }
+    .translate-engine { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    body { top: 0 !important; }
+    iframe.skiptranslate { display: none !important; }
+    .menu-toggle { min-width: 96px; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1px solid #dbe3ec; border-radius: 8px; background: #f2f6fa; color: var(--navy); font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease; }
+    .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { border-color: #c7d4e2; background: #e9eff6; }
+    .menu-toggle .icon-close { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-close { display: inline-block; }
+    .menu-toggle:focus-visible, .theme-toggle:focus-visible, .language-toggle:focus-visible, .language-menu button:focus-visible, .language-menu-attribution:focus-visible, .primary-nav a:focus-visible { outline: 3px solid #ffad45; outline-offset: 2px; }
+
+    .page-view[hidden] { display: none !important; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 455px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background: radial-gradient(ellipse at 84% 18%, rgb(217 119 6 / 10%), transparent 38%), radial-gradient(ellipse at 20% 48%, var(--navy-light) 0, transparent 53%), linear-gradient(115deg, var(--navy), #0b1f38 78%);
+      content: "";
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: url("./assets/sahan-showroom.png");
+      background-position: center 70%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      opacity: .14;
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; width: min(1200px, calc(100% - 48px)); display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5vw, 64px); margin: 0 auto; padding: 50px 0 88px; }
+    .hero-main { max-width: 660px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 17px; color: #ffc57e; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--orange); content: ""; }
+    .hero h1 { max-width: 660px; margin: 0; font: 800 clamp(38px, 5vw, 62px)/1.08 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .hero h1 span { color: var(--accent); }
+    .hero-copy { max-width: 520px; margin: 18px 0 0; color: #e1e8f0; font-size: 16px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--orange);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    }
+    .btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .btn-light { border-color: rgb(255 255 255 / 42%); background: rgb(255 255 255 / 7%); color: #fff; }
+    .btn-light:hover { border-color: #fff; background: rgb(255 255 255 / 15%); }
+    .btn-navy { background: var(--navy); }
+    .btn-navy:hover { background: #1e416b; }
+    .hero-trust { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 35px; color: #dce5ef; font-size: 12px; }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-trust .icon { color: #fbbf24; }
+    .hero-carousel { overflow: hidden; width: 100%; max-width: 480px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 14px; background: #102640; box-shadow: 0 20px 48px rgb(0 0 0 / 24%); }
+    .carousel-image-wrap { position: relative; height: 236px; overflow: hidden; background: #1b3552; }
+    .carousel-image { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .carousel-image.is-changing { animation: carousel-image-in .3s ease both; }
+    @keyframes carousel-image-in { from { opacity: .45; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+    .carousel-image-wrap::after { position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(7 20 36 / 40%)); content: ""; pointer-events: none; }
+    .carousel-tag, .carousel-counter { position: absolute; z-index: 1; top: 13px; display: inline-flex; align-items: center; min-height: 27px; padding: 0 10px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 5px; background: rgb(11 29 49 / 82%); color: #fff; font-size: 10px; font-weight: 700; }
+    .carousel-tag { left: 13px; }
+    .carousel-counter { right: 13px; color: #f4c17f; font-variant-numeric: tabular-nums; }
+    .carousel-body { padding: 16px 18px 15px; }
+    .carousel-kicker { margin: 0 0 5px; color: #ffb657; font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .carousel-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .carousel-title { margin: 0; color: #fff; font: 800 17px/1.3 "Plus Jakarta Sans", sans-serif; }
+    .carousel-price { flex: 0 0 auto; color: #ffc16f; font: 800 17px/1.2 "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .carousel-specs { margin: 6px 0 14px; color: #c7d3e0; font-size: 11px; }
+    .carousel-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .carousel-link { display: inline-flex; align-items: center; gap: 7px; color: #ffc16f; font-size: 11px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .carousel-link:hover { color: #fff; }
+    .carousel-controls { display: flex; align-items: center; gap: 7px; }
+    .carousel-nav { width: 31px; height: 31px; display: grid; flex: 0 0 auto; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 23%); border-radius: 50%; background: rgb(255 255 255 / 7%); color: #fff; transition: background .18s ease, border-color .18s ease; }
+    .carousel-nav:hover { border-color: #ffad45; background: rgb(255 140 0 / 18%); }
+    .carousel-nav .icon { width: 15px; height: 15px; }
+    .carousel-dots { display: flex; align-items: center; gap: 5px; }
+    .carousel-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 8px; background: rgb(255 255 255 / 38%); transition: width .2s ease, background .2s ease; }
+    .carousel-dot[aria-current="true"] { width: 19px; background: var(--orange); }
+    .carousel-nav:focus-visible, .carousel-dot:focus-visible, .carousel-link:focus-visible { outline: 2px solid #ffbf70; outline-offset: 3px; }
+    .search-shell { position: relative; z-index: 2; margin-top: -44px; }
+    .search-panel { overflow: hidden; padding: 0; border: 1px solid #e5e9ef; border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+    .search-tabs { display: flex; gap: 4px; padding: 12px 16px 0; border-bottom: 1px solid var(--line); }
+    .search-tab { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 0; border-radius: 7px 7px 0 0; background: transparent; color: #69778a; font-size: 13px; font-weight: 700; }
+    .search-tab.active { background: #fff7ed; color: var(--orange-dark); }
+    .search-fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 12px; padding: 16px; }
+    .field { min-width: 0; }
+    .field label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .control {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: #718094;
+    }
+    .control:focus-within { border-color: #f1a23c; box-shadow: 0 0 0 3px rgb(255 140 0 / 11%); }
+    .control input, .control select { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
+    .control input::placeholder { color: #98a2b0; }
+    .search-submit { align-self: end; min-height: 46px; padding-inline: 23px; }
+    .search-submit { background: #16825e; }
+    .search-submit:hover { background: #116b4b; }
+    .section { padding: 76px 0; background: var(--surface); }
+    .section-white { background: var(--bg); }
+    .services-parallax { position: relative; overflow: hidden; isolation: isolate; }
+    .services-parallax::before {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      opacity: .05;
+      content: "";
+      pointer-events: none;
+    }
+    .services-parallax > .container { position: relative; z-index: 1; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-heading .eyebrow { margin-bottom: 9px; color: var(--orange-dark); font-size: 10px; }
+    .section-heading .eyebrow::before { width: 20px; }
+    .section-heading h2 { margin: 0; color: var(--navy); font: 800 clamp(25px, 3vw, 34px)/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .section-heading p { max-width: 510px; margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--orange-dark); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .text-link:hover { color: var(--navy); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .service-card {
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      overflow: hidden;
+      padding: 0 20px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--bg);
+      text-decoration: none;
+      transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .service-card:hover { border-color: #f5c688; box-shadow: var(--shadow); transform: translateY(-4px); }
+    .service-card-media { position: relative; width: calc(100% + 40px); height: 112px; margin: 0 -20px 17px; overflow: hidden; background: #dbe4ee; }
+    .service-card-media::after { position: absolute; inset: 0; background: linear-gradient(135deg, rgb(15 39 71 / 8%), rgb(15 39 71 / 42%)); content: ""; }
+    .service-card-media img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+    .service-card:hover .service-card-media img { transform: scale(1.055); }
+    .service-icon { position: absolute; z-index: 2; left: 18px; top: 94px; width: 44px; height: 44px; display: grid; place-items: center; border: 4px solid var(--bg); border-radius: 12px; background: #fff3e2; color: var(--orange-dark); box-shadow: 0 8px 20px rgb(15 39 71 / 12%); }
+    .service-card h3 { margin: 4px 0 0; color: var(--navy); font: 800 15px/1.35 "Plus Jakarta Sans", sans-serif; }
+    .service-card p { margin: 8px 0 13px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .service-card .text-link { margin-top: auto; font-size: 11px; }
+
+    .vehicle-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .vehicle-grid[hidden], .fleet-grid[hidden], .accessories-grid[hidden], .course-grid[hidden], .hero-carousel[hidden] { display: none !important; }
+    .catalog-loading { min-height: 240px; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; }
+    .catalog-loading[hidden] { display: none; }
+    .catalog-loading::before { width: 18px; height: 18px; border: 2px solid #d7e0e9; border-top-color: var(--orange); border-radius: 50%; content: ""; animation: catalog-loading-spin .8s linear infinite; }
+    @keyframes catalog-loading-spin { to { transform: rotate(360deg); } }
+    .home-accessories-grid .vehicle-title { font-size: 13px; }
+    .home-accessories-grid .vehicle-price { font-size: 12px; }
+    .vehicle-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+      box-shadow: 0 3px 12px rgb(21 43 68 / 4%);
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .vehicle-card:hover { box-shadow: 0 14px 34px rgb(18 43 79 / 12%); transform: translateY(-3px); }
+    .vehicle-image { position: relative; height: 190px; overflow: hidden; background: #e9edf1; }
+    .vehicle-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+    .vehicle-card:hover .vehicle-image img { transform: scale(1.045); }
+    .vehicle-tag { position: absolute; top: 13px; left: 13px; padding: 6px 9px; border-radius: 5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; }
+    .heart {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 80%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 94%);
+      color: #728094;
+    }
+    .heart[aria-pressed="true"] { color: #dc4c54; }
+    .heart[aria-pressed="true"] .icon { fill: #dc4c54; }
+    .vehicle-body { padding: 16px; }
+    .vehicle-topline { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .vehicle-title { margin: 0; color: var(--navy); font: 800 15px/1.35 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .vehicle-price { flex: 0 0 auto; color: var(--orange-dark); font: 800 16px/1.2 "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .vehicle-subtitle { margin: 5px 0 13px; color: var(--muted); font-size: 11px; }
+    .vehicle-meta { display: flex; flex-wrap: wrap; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .vehicle-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .vehicle-meta .icon { width: 14px; height: 14px; color: #8a96a5; }
+    .vehicle-actions { display: flex; gap: 8px; margin-top: 13px; }
+    .vehicle-actions .btn { width: 100%; min-height: 42px; flex: 1; padding-inline: 8px; font-size: 12px; }
+    .btn-outline { border-color: #dce2e9; background: #fff; color: #3f4d60; }
+    .btn-outline:hover { border-color: var(--orange); background: rgb(217 119 6 / 8%); color: var(--orange-dark); }
+    .vehicle-detail-overlay { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; padding: 22px; background: rgb(5 16 29 / 76%); backdrop-filter: blur(7px); }
+    .vehicle-detail-overlay[hidden] { display: none !important; }
+    body.detail-open { overflow: hidden; }
+    .vehicle-detail-dialog { width: min(980px, 100%); max-height: calc(100vh - 44px); overflow: auto; border: 1px solid #e4e9ef; border-radius: 14px; background: #fff; box-shadow: 0 25px 80px rgb(0 0 0 / 32%); }
+    .detail-header { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 15px; padding: 14px 18px; border-bottom: 1px solid #e9edf2; background: rgb(255 255 255 / 96%); color: #647287; font-size: 12px; font-weight: 700; backdrop-filter: blur(12px); }
+    .detail-back { min-height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px; border: 0; border-radius: 6px; background: #d9363e; color: #fff; font-size: 12px; font-weight: 800; transition: background .18s ease, transform .18s ease; }
+    .detail-back:hover { background: #b9252d; transform: translateY(-1px); }
+    .detail-back .icon { width: 15px; height: 15px; }
+    .detail-content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 25px; padding: 22px; }
+    .detail-content[hidden] { display: none !important; }
+    .detail-gallery { min-width: 0; }
+    .detail-main-photo { position: relative; height: clamp(260px, 42vh, 430px); overflow: hidden; border-radius: 9px; background: #e8edf2; }
+    .detail-main-photo > img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .detail-image-count { position: absolute; top: 13px; right: 13px; padding: 7px 10px; border-radius: 5px; background: rgb(10 21 34 / 78%); color: #fff; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .detail-gallery-nav { position: absolute; top: 50%; width: 38px; height: 48px; display: grid; place-items: center; padding: 0; transform: translateY(-50%); border: 1px solid rgb(255 255 255 / 40%); background: rgb(10 21 34 / 58%); color: #fff; transition: background .18s ease; }
+    .detail-gallery-nav[hidden], .detail-thumbnails[hidden] { display: none !important; }
+    .detail-gallery-nav:hover { background: rgb(10 21 34 / 88%); }
+    .detail-gallery-prev { left: 0; border-radius: 0 7px 7px 0; }
+    .detail-gallery-next { right: 0; border-radius: 7px 0 0 7px; }
+    .detail-image-label { position: absolute; right: 12px; bottom: 12px; left: 12px; color: #fff; font-size: 11px; font-weight: 700; text-shadow: 0 1px 5px rgb(0 0 0 / 80%); }
+    .detail-thumbnails { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 10px; }
+    .detail-thumb { position: relative; min-width: 0; aspect-ratio: 1.38; overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: 6px; background: #e8edf2; }
+    .detail-thumb[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .detail-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .2s ease; }
+    .detail-thumb:hover img { transform: scale(1.05); }
+    .detail-thumb span { position: absolute; right: 0; bottom: 0; left: 0; overflow: hidden; padding: 4px 3px; background: linear-gradient(transparent, rgb(0 0 0 / 72%)); color: #fff; font-size: 8px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .detail-info { min-width: 0; display: flex; flex-direction: column; padding: 8px 5px; }
+    .detail-tag { margin: 0 0 13px; color: var(--primary); font-size: 10px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .detail-info h1 { margin: 0; color: var(--navy); font: 800 clamp(24px, 3vw, 34px)/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .detail-specs { margin: 10px 0 16px; color: #738095; font-size: 13px; line-height: 1.65; }
+    .detail-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 15px 0 13px; border-top: 1px solid var(--border); }
+    .detail-price { margin: 0; color: var(--text); font: 800 27px/1.2 "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .detail-add-item { min-height: 36px; padding: 7px 11px; border: 1px solid #b8ddc9; border-radius: 7px; background: #effaf3; color: #16794e; font-size: 11px; font-weight: 800; }
+    .detail-add-item:hover { background: #e1f5e9; }
+    .detail-add-item[hidden], .selected-items-panel[hidden] { display: none !important; }
+    .selected-items-panel { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f7f9fc; }
+    .selected-items-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--text); font-size: 11px; font-weight: 800; }
+    .selected-items-list { display: grid; gap: 7px; margin: 9px 0 0; padding: 0; list-style: none; }
+    .selected-item-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 11px; }
+    .selected-item-name { min-width: 0; overflow-wrap: anywhere; font-weight: 700; }
+    .selected-item-price { flex: 0 0 auto; color: var(--muted); font-weight: 700; }
+    .selected-item-remove { flex: 0 0 auto; padding: 2px 4px; border: 0; background: transparent; color: #a6302b; font-size: 10px; font-weight: 700; text-decoration: underline; }
+    .detail-whatsapp { min-height: 41px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 14px; padding: 0 14px; border: 1px solid #b7e8c8; border-radius: 7px; background: #effaf3; color: #138542; font-size: 12px; font-weight: 800; text-decoration: none; transition: background .18s ease, border-color .18s ease, transform .18s ease; }
+    .detail-whatsapp:hover { transform: translateY(-1px); border-color: #83d49e; background: #e2f7e9; }
+    .detail-whatsapp:focus-visible { outline: 3px solid #52c878; outline-offset: 2px; }
+    .detail-whatsapp svg { width: 18px; height: 18px; fill: currentColor; }
+    .detail-request-form { display: grid; gap: 9px; margin-top: 0; }
+    .detail-request-form label { display: block; margin-bottom: 5px; color: var(--text); font-size: 11px; font-weight: 700; }
+    .detail-request-form input, .detail-request-form textarea { width: 100%; min-height: 40px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); font: 500 12px "DM Sans", sans-serif; }
+    .detail-request-form textarea { min-height: 74px; resize: vertical; }
+    .detail-request-form .btn { min-height: 43px; width: 100%; border: 0; }
+    .detail-contact-note { margin: 10px 0 0; color: #8a96a5; font-size: 11px; line-height: 1.5; }
+    .vehicle-detail-dialog.is-requesting .detail-header { display: none; }
+    .detail-request-loading { min-height: 390px; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 28px 18px; text-align: center; }
+    .detail-request-loading[hidden] { display: none !important; }
+    .detail-loading-track { position: relative; width: min(360px, 84vw); height: 112px; overflow: hidden; }
+    .detail-loading-track::after { position: absolute; right: 0; bottom: 8px; left: 0; height: 2px; background: repeating-linear-gradient(90deg, #dce5ed 0 8px, transparent 8px 15px); content: ""; }
+    .detail-loading-car { position: absolute; bottom: 10px; left: -150px; width: 145px; height: auto; opacity: 0; animation: detail-car-drive 3.2s ease-in-out infinite; }
+    .detail-loading-car img { width: 100%; height: auto; display: block; }
+    .detail-request-loading p { margin: 0; color: #738095; font-size: 13px; font-weight: 700; }
+    @keyframes detail-car-drive {
+      0% { left: -150px; opacity: 0; }
+      14% { opacity: 1; }
+      31% { left: calc(50% - 72.5px); opacity: 1; }
+      69.125% { left: calc(50% - 72.5px); opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+    .detail-request-success { min-height: 390px; display: grid; place-content: center; justify-items: center; padding: 32px 20px; text-align: center; }
+    .detail-request-success[hidden] { display: none !important; }
+    .detail-request-success:not([hidden]) { animation: detail-success-zoom .38s cubic-bezier(.2,.8,.25,1) both; }
+    .detail-success-mark { width: 70px; height: 70px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 50%; background: #e9f8ef; color: #19a552; animation: detail-success-pop .48s cubic-bezier(.2,.8,.25,1.25) both; }
+    .detail-success-mark svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+    .detail-success-mark path { stroke-dasharray: 32; stroke-dashoffset: 32; animation: detail-success-draw .45s .2s ease forwards; }
+    .detail-request-success h2 { margin: 0; color: var(--navy); font: 800 23px/1.3 "Plus Jakarta Sans", sans-serif; }
+    .detail-request-success p { max-width: 400px; margin: 10px 0 0; color: #738095; font-size: 13px; line-height: 1.65; }
+    @keyframes detail-success-zoom { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+    @keyframes detail-success-pop { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+    @keyframes detail-success-draw { to { stroke-dashoffset: 0; } }
+    body[data-theme="dark"] .detail-whatsapp { border-color: #285d3b; background: #173a29; color: #83e1a3; }
+    body[data-theme="dark"] .detail-success-mark { background: #173a29; color: #83e1a3; }
+    body[data-theme="dark"] .detail-request-success h2 { color: #edf3fa; }
+    body[data-theme="dark"] .detail-request-success p { color: #a6b4c5; }
+    .vehicle-detail-dialog button:focus-visible { outline: 3px solid #ffad45; outline-offset: 2px; }
+    body[data-theme="dark"] .vehicle-detail-dialog { border-color: #2c4058; background: #14263c; color: #e7edf5; }
+    body[data-theme="dark"] .detail-header { border-color: #2c4058; background: rgb(20 38 60 / 96%); color: #b7c5d6; }
+    body[data-theme="dark"] .detail-info h1, body[data-theme="dark"] .detail-price { color: #edf3fa; }
+    body[data-theme="dark"] .detail-specs, body[data-theme="dark"] .detail-contact-note { color: #a6b4c5; }
+    body[data-theme="dark"] .detail-price-row, body[data-theme="dark"] .selected-item-row { border-color: #2c4058; }
+    body[data-theme="dark"] .detail-add-item { border-color: #285d3b; background: #173a29; color: #83e1a3; }
+    body[data-theme="dark"] .detail-add-item:hover { background: #214635; }
+    body[data-theme="dark"] .selected-items-panel { border-color: #2c4058; background: #101e30; }
+    body[data-theme="dark"] .selected-items-heading, body[data-theme="dark"] .selected-item-name { color: #e7edf5; }
+    body[data-theme="dark"] .selected-item-remove { color: #ffaaa4; }
+    .trust-strip { padding: 25px 0; background: var(--navy); color: white; }
+    .trust-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; }
+    .trust-item > span:first-child { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 18%); border-radius: 11px; color: #ffb657; }
+    .trust-item strong { display: block; font: 700 12px/1.25 "Plus Jakarta Sans", sans-serif; }
+    .trust-item small { display: block; margin-top: 4px; color: #b6c5d7; font-size: 10px; }
+    .parallax-band {
+      position: relative;
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background-color: var(--navy-dark);
+      background-position: center 53%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      color: #fff;
+      text-align: center;
+    }
+    .parallax-band::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgb(9 26 47 / 79%), rgb(9 26 47 / 47%), rgb(9 26 47 / 79%)); content: ""; }
+    .parallax-first { background-image: url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85"); }
+    .parallax-second { background-image: url("https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=85"); }
+    .parallax-accessories { background-image: url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&h=700&q=85"); }
+    .parallax-welcome { min-height: 320px; }
+    .parallax-welcome::before { background: none; }
+    .parallax-welcome::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: url("./assets/sahan-showroom.png");
+      background-position: center 55%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      opacity: .14;
+      content: "";
+      pointer-events: none;
+    }
+    .parallax-content { max-width: 740px; padding: 35px 20px; }
+    .parallax-content .eyebrow { margin-bottom: 12px; }
+    .parallax-content h2 { margin: 0; font: 800 clamp(28px, 4vw, 42px)/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .parallax-content p { margin: 11px 0 0; color: #e4ebf3; font-size: 14px; line-height: 1.65; }
+
+    .page-banner { padding: 52px 0 46px; background: linear-gradient(115deg, var(--primary), var(--navy-light)); color: #fff; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 13px; color: #b7c7d9; font-size: 12px; }
+    .breadcrumbs a { color: inherit; text-decoration: none; }
+    .page-banner h1 { margin: 0; font: 800 clamp(30px, 4vw, 43px)/1.15 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .page-banner p { max-width: 620px; margin: 11px 0 0; color: #d7e0ea; font-size: 14px; line-height: 1.6; }
+    .catalog-section { padding: 36px 0 78px; }
+    .catalog-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); align-items: start; gap: 28px; }
+    .filter-panel { position: sticky; top: 96px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .filter-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid var(--line); }
+    .filter-heading h2 { margin: 0; color: var(--navy); font: 800 16px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .filter-heading button { padding: 0; border: 0; background: transparent; color: var(--orange-dark); font-size: 11px; font-weight: 700; }
+    .filter-group { margin-top: 18px; }
+    .filter-group label { display: block; margin-bottom: 8px; color: var(--text); font-size: 12px; font-weight: 700; }
+    .filter-group select, .filter-group input[type="number"] { width: 100%; min-height: 42px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; outline: 0; background: var(--bg); color: var(--muted); font-size: 12px; }
+    .filter-group select:focus, .filter-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(217 119 6 / 10%); }
+    .price-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .range-wrap { margin-top: 11px; }
+    .range-wrap input { width: 100%; accent-color: var(--orange); }
+    .range-labels { display: flex; justify-content: space-between; color: #8b96a4; font-size: 10px; }
+    .results-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 19px; }
+    .results-head h2 { margin: 0; color: var(--navy); font: 800 20px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .results-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .results-head select { min-height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--muted); font-size: 12px; }
+    .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .catalog-grid .vehicle-image { height: 175px; }
+
+    .rental-intro { padding: 43px 0 32px; }
+    .rental-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 23px; }
+    .rental-heading h1 { margin: 0; color: var(--navy); font: 800 clamp(30px, 4vw, 42px)/1.15 "Plus Jakarta Sans", sans-serif; letter-spacing: -.02em; }
+    .rental-heading p { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
+    .safety-note { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .booking-panel { display: grid; grid-template-columns: 1.05fr 1.05fr 1.2fr 1fr .8fr auto; gap: 13px; align-items: end; padding: 20px; border: 1px solid var(--line); border-radius: 11px; background: #fff; box-shadow: 0 7px 24px rgb(18 43 79 / 5%); }
+    .booking-panel .btn { min-height: 46px; }
+    .fleet-section { padding: 24px 0 78px; }
+    .fleet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .fleet-grid .vehicle-image { height: 225px; }
+    .rental-perks { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; color: #788598; font-size: 11px; }
+    .rental-perks span { display: inline-flex; align-items: center; gap: 5px; }
+    .rental-perks .icon { width: 14px; height: 14px; color: var(--green); }
+
+    .accessories-intro { padding: 42px 0 28px; }
+    .accessories-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; padding-bottom: 78px; }
+    .accessory-card { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .accessory-card img { width: 100%; height: 205px; display: block; object-fit: cover; background: #e9edf1; }
+    .accessory-body { padding: 17px; }
+    .accessory-body h2 { margin: 0; color: var(--navy); font: 800 15px/1.3 "Plus Jakarta Sans", sans-serif; }
+    .accessory-body p { min-height: 40px; margin: 7px 0 15px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .item-location { display: block; margin: -8px 0 12px; color: var(--muted); font-size: 11px; }
+    .accessory-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .accessory-bottom strong { color: var(--orange-dark); font: 800 16px/1.2 "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .accessory-bottom .btn { min-height: 36px; padding-inline: 12px; font-size: 11px; }
+
+    .learning-intro { padding: 42px 0 26px; }
+    .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .course-card { display: flex; gap: 16px; padding: 23px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .course-icon { width: 48px; height: 48px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: rgb(217 119 6 / 12%); color: var(--orange-dark); }
+    .course-content { flex: 1; min-width: 0; }
+    .course-content h2 { margin: 0; color: var(--navy); font: 800 17px/1.3 "Plus Jakarta Sans", sans-serif; }
+    .course-content p { margin: 6px 0 11px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .course-content ul { margin: 0 0 15px; padding-left: 17px; color: #59677b; font-size: 12px; line-height: 1.8; }
+    .course-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 13px; border-top: 1px solid var(--line); }
+    .course-price { color: var(--orange-dark); font: 800 18px/1.2 "Plus Jakarta Sans", sans-serif; font-variant-numeric: tabular-nums; }
+    .course-price small { color: #788598; font: 500 11px/1.2 "DM Sans", sans-serif; }
+    .course-footer .btn { min-height: 38px; padding-inline: 13px; font-size: 11px; }
+    .verification-section { padding: 26px 0 78px; scroll-margin-top: 92px; }
+    .verification-card { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 22px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .certificate-paper {
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      border: 1px solid #c8b47f;
+      outline: 1px solid #c8b47f;
+      outline-offset: -8px;
+      background:
+        radial-gradient(ellipse at center, rgb(255 255 255 / 88%), rgb(248 241 222 / 88%)),
+        repeating-linear-gradient(45deg, #eee4ca 0 2px, #f8f3e8 2px 6px);
+      text-align: center;
+    }
+    .certificate-seal { width: 53px; height: 53px; display: grid; place-items: center; border: 1px solid #cba555; border-radius: 50%; color: #b77b18; }
+    .certificate-name { margin-top: 9px; color: var(--navy); font: 800 13px/1.2 "Plus Jakarta Sans", sans-serif; letter-spacing: .08em; }
+    .certificate-name span { color: #c17a1d; }
+    .certificate-paper small { margin-top: 23px; color: #a17f3f; font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+    .certificate-paper h3 { margin: 7px 0; color: #27354a; font: 800 21px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .certificate-paper p { max-width: 280px; margin: 0; color: #77715e; font-size: 11px; line-height: 1.6; }
+    .certificate-code { position: absolute; right: 20px; bottom: 18px; width: 54px; height: 54px; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 0 0 1px #c8c5b9; color: #a17f3f; font-size: 12px; font-weight: 800; }
+    .verify-content { display: flex; flex-direction: column; justify-content: center; padding: 5px 9px; }
+    .verify-content .eyebrow { margin-bottom: 10px; }
+    .verify-content h2 { margin: 0; color: var(--navy); font: 800 25px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .verify-content > p { margin: 10px 0 22px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .verify-form label { display: block; margin-bottom: 8px; color: var(--text); font-size: 12px; font-weight: 700; }
+    .verify-row { display: flex; gap: 9px; }
+    .verify-row input { min-width: 0; min-height: 45px; flex: 1; padding: 0 12px; border: 1px solid var(--border); border-radius: 7px; outline: 0; background: var(--bg); color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .verify-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(217 119 6 / 10%); }
+    .verify-result { min-height: 20px; margin-top: 9px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .verify-result.error { color: #bd4148; }
+    .verify-result.success { color: var(--green); }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b1829;
+      --border: #2c4058;
+      --primary: #0F2747;
+      --text: #e7edf5;
+      --ink: #e7edf5;
+      --muted: #a6b4c5;
+      --line: #2c4058;
+      --surface: #162a42;
+      --background: #0b1829;
+      --shadow: 0 16px 42px rgb(0 0 0 / 26%);
+    }
+    body[data-theme="dark"] .site-header { border-color: #263b54; background: rgb(11 24 41 / 96%); }
+    body[data-theme="dark"] .brand { color: #f1f5fa; }
+    body[data-theme="dark"] .brand-mark { border-color: #dbe3ec; background: #fff; }
+    body[data-theme="dark"] .brand-tag { color: #9aacc1; }
+    body[data-theme="dark"] .menu-toggle { border-color: #2e4662; background: #162a42; color: #f0f4f8; }
+    body[data-theme="dark"] .menu-toggle:hover, body[data-theme="dark"] .menu-toggle[aria-expanded="true"] { border-color: #47617f; background: #203954; }
+    body[data-theme="dark"] .header-shortcut { color: #d5dfeb; }
+    body[data-theme="dark"] .header-shortcut .icon { color: #ffc16f; }
+    body[data-theme="dark"] .header-shortcut:hover, body[data-theme="dark"] .header-shortcut[aria-current="page"] { background: #3a2d20; color: #fff; }
+    body[data-theme="dark"] .section-white { background: #101f32; }
+    body[data-theme="dark"] .section-heading h2,
+    body[data-theme="dark"] .results-head h2,
+    body[data-theme="dark"] .filter-heading h2,
+    body[data-theme="dark"] .rental-heading h1,
+    body[data-theme="dark"] .course-content h2,
+    body[data-theme="dark"] .verify-content h2 { color: #edf3fa; }
+    body[data-theme="dark"] .search-panel,
+    body[data-theme="dark"] .service-card,
+    body[data-theme="dark"] .vehicle-card,
+    body[data-theme="dark"] .filter-panel,
+    body[data-theme="dark"] .booking-panel,
+    body[data-theme="dark"] .accessory-card,
+    body[data-theme="dark"] .course-card,
+    body[data-theme="dark"] .verification-card { border-color: #2b3f57; background: #14263c; }
+    body[data-theme="dark"] .search-tabs { border-color: #2b3f57; }
+    body[data-theme="dark"] .search-tab { color: #b6c3d2; }
+    body[data-theme="dark"] .search-tab.active { background: #3a2d20; color: #ffc16f; }
+    body[data-theme="dark"] .control,
+    body[data-theme="dark"] .control input,
+    body[data-theme="dark"] .control select,
+    body[data-theme="dark"] .filter-group select,
+    body[data-theme="dark"] .filter-group input[type="number"],
+    body[data-theme="dark"] .results-head select,
+    body[data-theme="dark"] .verify-row input { border-color: #354a63; background-color: #102138; color: #e5edf6; }
+    body[data-theme="dark"] .control input::placeholder,
+    body[data-theme="dark"] .verify-row input::placeholder { color: #8292a5; }
+    body[data-theme="dark"] .control:focus-within { border-color: #e99733; }
+    body[data-theme="dark"] .service-card h3,
+    body[data-theme="dark"] .vehicle-title,
+    body[data-theme="dark"] .accessory-body h2 { color: #edf3fa; }
+    body[data-theme="dark"] .service-icon,
+    body[data-theme="dark"] .course-icon { background: rgb(217 119 6 / 16%); color: #ffc16f; }
+    body[data-theme="dark"] .section-heading .eyebrow,
+    body[data-theme="dark"] .filter-heading button,
+    body[data-theme="dark"] .vehicle-price,
+    body[data-theme="dark"] .detail-tag,
+    body[data-theme="dark"] .accessory-bottom strong,
+    body[data-theme="dark"] .course-price,
+    body[data-theme="dark"] .text-link { color: #ffc16f; }
+    body[data-theme="dark"] .vehicle-meta { border-color: #2b3f57; color: #b2becc; }
+    body[data-theme="dark"] .vehicle-subtitle,
+    body[data-theme="dark"] .rental-heading p,
+    body[data-theme="dark"] .course-content p,
+    body[data-theme="dark"] .course-content ul,
+    body[data-theme="dark"] .accessory-body p,
+    body[data-theme="dark"] .item-location { color: #a6b4c5; }
+    body[data-theme="dark"] .btn-outline { border-color: #3a506a; background: #172c44; color: #e2eaf3; }
+    body[data-theme="dark"] .btn-outline:hover { border-color: var(--orange); background: #33291d; color: #ffc16f; }
+    body[data-theme="dark"] .course-footer { border-color: #2b3f57; }
+    body[data-theme="dark"] .course-price small { color: #a6b4c5; }
+    body[data-theme="dark"] .empty-state { border-color: #354a63; color: #a6b4c5; }
+    body[data-theme="dark"] .language-toggle { border-color: var(--navy); background: var(--navy); color: #fff; }
+    body[data-theme="dark"] .language-toggle:hover,
+    body[data-theme="dark"] .language-toggle[aria-expanded="true"] { border-color: var(--navy-light); background: var(--navy-light); }
+    body[data-theme="dark"] .language-menu { border-color: #354a63; background: #14263c; }
+    body[data-theme="dark"] .language-menu-heading,
+    body[data-theme="dark"] .language-menu-attribution { color: #a6b4c5; }
+    body[data-theme="dark"] .language-menu button { color: #dbe3ed; }
+    body[data-theme="dark"] .language-menu button:hover,
+    body[data-theme="dark"] .language-menu button[aria-pressed="true"] { background: #223953; color: #ffc16f; }
+    body[data-theme="dark"] .language-menu-attribution { border-color: #354a63; }
+
+    .site-footer { padding: 48px 0 108px; background: #0d213d; color: #dbe3ed; }
+    .footer-main { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 36px; }
+    .footer-brand .brand { color: #fff; }
+    .footer-brand .brand-mark { border-color: #dbe3ec; background: #fff; }
+    .footer-brand .brand-tag { color: #9aacc1; }
+    .footer-brand p { max-width: 280px; margin: 15px 0 0; color: #aab9cb; font-size: 12px; line-height: 1.7; }
+    .footer-column h2 { margin: 0 0 14px; color: white; font: 700 13px/1.2 "Plus Jakarta Sans", sans-serif; }
+    .footer-column a { display: block; width: fit-content; margin: 10px 0; color: #b5c2d1; font-size: 12px; text-decoration: none; }
+    .footer-column a:hover { color: #ffb657; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 19px; border-top: 1px solid rgb(255 255 255 / 12%); color: #91a2b7; font-size: 11px; }
+    .whatsapp-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      box-shadow: 0 5px 18px rgb(0 0 0 / 25%);
+      text-decoration: none;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .whatsapp-fab:hover { background: #20bd5a; transform: translateY(-2px); }
+    .whatsapp-fab:focus-visible { outline: 3px solid #0f2747; outline-offset: 3px; }
+    .whatsapp-fab svg { width: 25px; height: 25px; fill: currentColor; }
+    .whatsapp-tooltip {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 12px);
+      padding: 8px 11px;
+      border-radius: 6px;
+      background: #0d213d;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(4px, -50%);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .whatsapp-fab:hover .whatsapp-tooltip,
+    .whatsapp-fab:focus-visible .whatsapp-tooltip { opacity: 1; transform: translate(0, -50%); }
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 104px;
+      z-index: 50;
+      max-width: min(390px, calc(100vw - 40px));
+      padding: 14px 18px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 9px;
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 12px 35px rgb(7 20 38 / 25%);
+      font-size: 13px;
+      line-height: 1.5;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(9px);
+      transition: .2s ease;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .empty-state { display: none; padding: 40px 15px; border: 1px dashed #d5dce5; border-radius: 9px; color: var(--muted); text-align: center; }
+    .empty-state.visible { display: block; }
+    .scroll-reveal {
+      transition: opacity .68s ease, translate .72s cubic-bezier(.16,1,.3,1), scale .72s cubic-bezier(.16,1,.3,1), filter .68s ease, box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+      transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0s, 0s, 0s;
+    }
+    .scroll-reveal.is-visible { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+    html.scroll-reveal-ready .scroll-reveal:not(.is-visible) { opacity: 0; translate: 0 28px; scale: .975; filter: blur(4px); }
+
+    @media (max-width: 1120px) {
+      .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .accessories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .booking-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .container { width: min(100% - 34px, 680px); }
+      .header-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; padding-top: 8px; }
+      .header-tools { grid-column: 1 / -1; width: 100%; gap: 4px; margin-left: 0; padding: 3px 0 8px; }
+      .header-shortcuts { width: auto; justify-content: space-between; gap: 4px; margin-left: 0; padding: 0; }
+      .header-shortcut { padding: 7px 6px; font-size: 12px; }
+      .brand { grid-column: 1; grid-row: 1; }
+      .primary-nav { right: 0; }
+      .hero { min-height: 445px; }
+      .hero-content { width: min(100% - 34px, 680px); grid-template-columns: 1fr; gap: 28px; padding: 42px 0 94px; }
+      .hero-carousel { max-width: 520px; }
+      .search-fields { grid-template-columns: 1fr 1fr; }
+      .search-submit { align-self: end; }
+      .section { padding: 58px 0; }
+      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-items { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+      .catalog-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 17px; }
+      .filter-panel { padding: 15px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .catalog-grid .vehicle-image { height: 200px; }
+      .booking-panel { grid-template-columns: 1fr 1fr; }
+      .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .course-grid { grid-template-columns: 1fr; }
+      .verification-card { gap: 16px; padding: 16px; }
+      .certificate-paper { min-height: 275px; padding: 22px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .detail-content { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+      .detail-main-photo { height: min(48vh, 420px); }
+      .detail-info { padding: 0 2px 10px; }
+      .detail-request-success { min-height: 300px; }
+      .detail-request-loading { min-height: 300px; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 30px); }
+      .header-inner { gap: 0; }
+      .header-tools { gap: 3px; padding-bottom: 7px; }
+      .brand-mark { width: 60px; height: 38px; }
+      .brand-name { font-size: 14px; }
+      .brand-tag { font-size: 8px; }
+      .header-shortcuts { gap: 2px; padding-bottom: 0; }
+      .header-shortcut { gap: 4px; padding: 7px 1px; font-size: 10px; }
+      .header-shortcut .icon { width: 14px; height: 14px; }
+      .primary-nav { width: calc(100vw - 20px); max-height: calc(100vh - 150px); overflow-y: auto; }
+      .nav-service-grid { grid-template-columns: 1fr; }
+      .primary-nav a.nav-service-card { grid-template-columns: 92px minmax(0, 1fr); min-height: 84px; }
+      .nav-service-thumb { width: 92px; height: 68px; }
+      .hero { min-height: 465px; }
+      .hero-content { width: calc(100% - 30px); gap: 20px; padding: 42px 0 105px; }
+      .eyebrow { font-size: 10px; }
+      .hero-copy { font-size: 14px; }
+      .hero-trust { gap: 13px; font-size: 10px; }
+      .hero-actions .btn { min-height: 43px; padding-inline: 13px; font-size: 11px; }
+      .carousel-image-wrap { height: 190px; }
+      .carousel-body { padding: 13px; }
+      .carousel-title { font-size: 14px; }
+      .carousel-price { font-size: 15px; }
+      .carousel-specs { margin-bottom: 11px; font-size: 10px; }
+      .carousel-footer { align-items: stretch; flex-direction: column; gap: 10px; }
+      .carousel-controls { width: 100%; justify-content: space-between; gap: 5px; }
+      .carousel-nav { width: 28px; height: 28px; }
+      .carousel-dots { flex: 1; justify-content: center; gap: 4px; }
+      .search-shell { margin-top: -59px; }
+      .search-tabs { gap: 0; padding: 9px 8px 0; }
+      .search-tab { justify-content: center; gap: 5px; flex: 1; padding: 10px 4px; font-size: 10px; }
+      .search-tab .icon { width: 14px; height: 14px; }
+      .search-fields { grid-template-columns: 1fr 1fr; gap: 9px; padding: 12px; }
+      .search-fields .field:first-child { grid-column: 1 / -1; }
+      .field label { font-size: 10px; }
+      .control { min-height: 42px; padding-inline: 9px; }
+      .control input, .control select { font-size: 11px; }
+      .search-submit { min-height: 42px; padding-inline: 10px; font-size: 11px; }
+      .language-toggle { width: 38px; height: 40px; }
+      .menu-toggle { min-width: 82px; min-height: 40px; }
+      .parallax-band { min-height: 225px; background-attachment: scroll; }
+      .parallax-welcome::after { background-attachment: scroll; }
+      .hero::after { background-attachment: scroll; }
+      .services-parallax::before { background-attachment: scroll; }
+      .parallax-content p { font-size: 12px; }
+      .section { padding: 48px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 13px; margin-bottom: 20px; }
+      .section-heading h2 { font-size: 25px; }
+      .section-heading p { font-size: 12px; }
+      .service-grid { gap: 10px; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 265px; padding: 0 15px 18px; }
+      .service-card-media { width: calc(100% + 30px); height: 125px; margin: 0 -15px 17px; }
+      .service-icon { top: 107px; left: 13px; width: 40px; height: 40px; }
+      .service-card h3 { font-size: 13px; }
+      .service-card p { font-size: 11px; }
+      .vehicle-grid { grid-template-columns: 1fr; gap: 14px; }
+      .vehicle-image { height: 215px; }
+      .vehicle-body { padding: 14px; }
+      .vehicle-title { font-size: 14px; }
+      .vehicle-price { font-size: 15px; }
+      .trust-items { gap: 17px 8px; }
+      .trust-item { justify-content: flex-start; gap: 8px; }
+      .trust-item > span:first-child { width: 35px; height: 35px; }
+      .trust-item strong { font-size: 10px; }
+      .trust-item small { font-size: 9px; }
+      .page-banner { padding: 38px 0 34px; }
+      .page-banner p { font-size: 12px; }
+      .catalog-section { padding: 23px 0 50px; }
+      .catalog-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+      .filter-panel .filter-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0 11px; }
+      .filter-panel .filter-heading { grid-column: 1 / -1; }
+      .filter-group { margin-top: 13px; }
+      .results-head { align-items: flex-start; flex-direction: column; }
+      .results-head select { width: 100%; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .rental-intro, .accessories-intro, .learning-intro { padding-top: 33px; }
+      .rental-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .booking-panel { grid-template-columns: 1fr; padding: 14px; }
+      .fleet-section { padding: 10px 0 52px; }
+      .fleet-grid { grid-template-columns: 1fr; gap: 14px; }
+      .fleet-grid .vehicle-image { height: 220px; }
+      .accessories-grid { grid-template-columns: 1fr; gap: 13px; padding-bottom: 52px; }
+      .accessory-card { display: grid; grid-template-columns: 38% 1fr; }
+      .accessory-card img { height: 100%; min-height: 155px; }
+      .accessory-body { padding: 13px; }
+      .accessory-body h2 { font-size: 13px; }
+      .accessory-body p { min-height: 0; margin: 6px 0 10px; font-size: 10px; }
+      .accessory-bottom { align-items: flex-start; flex-direction: column; }
+      .course-card { gap: 11px; padding: 16px; }
+      .course-icon { width: 40px; height: 40px; }
+      .course-content h2 { font-size: 15px; }
+      .course-footer { align-items: flex-start; flex-direction: column; }
+      .verification-section { padding: 19px 0 52px; }
+      .verification-card { grid-template-columns: 1fr; gap: 20px; padding: 12px; }
+      .certificate-paper { min-height: 250px; }
+      .verify-content { padding: 4px; }
+      .verify-content h2 { font-size: 22px; }
+      .verify-row { align-items: stretch; flex-direction: column; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 25px 18px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; font-size: 10px; }
+      .vehicle-detail-overlay { padding: 8px; }
+      .vehicle-detail-dialog { max-height: calc(100vh - 16px); border-radius: 11px; }
+      .detail-header { padding: 10px 12px; }
+      .detail-content { gap: 16px; padding: 12px; }
+      .detail-main-photo { height: clamp(190px, 38vh, 310px); }
+      .detail-thumbnails { gap: 5px; }
+      .detail-thumb span { font-size: 7px; }
+      .detail-info h1 { font-size: 22px; }
+      .detail-specs { margin: 8px 0 14px; font-size: 12px; }
+      .detail-price-row { padding: 14px 0; }
+      .detail-price { font-size: 25px; }
+    }
+    @media (max-width: 360px) {
+      .header-shortcut { justify-content: center; padding-inline: 0; }
+      .header-shortcut span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .detail-success-mark, .detail-success-mark path { animation: none !important; }
+      .detail-success-mark path { stroke-dashoffset: 0; }
+      .detail-request-loading .detail-loading-car { animation: none !important; left: calc(50% - 72px); opacity: 1; }
+      .detail-request-success:not([hidden]) { animation: none; }
+      .parallax-band, .services-parallax::before, .parallax-welcome::after, .hero::after { background-attachment: scroll; }
+      html.scroll-reveal-ready .scroll-reveal { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 11 1.4-4.2A2 2 0 0 1 8.3 5.5h7.4a2 2 0 0 1 1.9 1.3L19 11"/><path d="M3 11.5h18v6H3zM6 17.5v2m12-2v2M3 14h2m14 0h2"/><circle cx="7" cy="14.5" r="1"/><circle cx="17" cy="14.5" r="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 8.8c0 4.1-8.8 10.2-8.8 10.2S3.2 12.9 3.2 8.8a4.5 4.5 0 0 1 8.8-1.2 4.5 4.5 0 0 1 8.8 1.2Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3.1a2 2 0 0 1-.6 1.7L7.7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l3.1.5a2 2 0 0 1 2.2 2.5Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-engine" viewBox="0 0 24 24"><path d="M4 10h3l2-3h6l2 3h3v9h-3l-2 2H9l-2-2H4z"/><path d="M7 10v9m10-9v9M9 7V4h5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-route="home" aria-label="SAHAN AUTO CAR, bogga hore">
+        <span class="brand-mark"><img class="brand-logo" src="./assets/scren%20logo.jpeg" alt="" aria-hidden="true"></span>
+        <span><span class="brand-name">SAHAN AUTO CAR</span><span class="brand-tag">HAL MEEL · ADEEGYO BADAN</span></span>
+      </a>
+      <div class="header-tools">
+        <nav class="header-shortcuts" aria-label="Quick services">
+          <a class="header-shortcut" href="#used" data-route="used" aria-label="Cars"><svg class="icon" aria-hidden="true"><use href="#i-car"></use></svg><span>Cars</span></a>
+          <a class="header-shortcut" href="#rentals" data-route="rentals" aria-label="Rentals"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Rentals</span></a>
+          <a class="header-shortcut" href="#accessories" data-route="accessories" aria-label="Accessories"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg><span>Accessories</span></a>
+          <a class="header-shortcut" href="#learning" data-route="learning" aria-label="Learning"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span>Learning</span></a>
+        </nav>
+        <div class="language-control" id="language-control">
+          <button class="language-toggle" id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-menu" title="Choose language">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11M8.5 3v2m4.5 0a12 12 0 0 1-8 11"/><path d="m5 9 6 6m4 5 4-10 4 10m-6.5-3h5"/></svg>
+          </button>
+          <div class="language-menu" id="language-menu" hidden>
+            <span class="language-menu-heading">Choose language</span>
+            <button type="button" data-translate-language="so" aria-pressed="false">Soomaali</button>
+            <button type="button" data-translate-language="en" aria-pressed="true">English</button>
+            <button type="button" data-translate-language="ar" aria-pressed="false">العربية</button>
+            <button type="button" data-translate-language="fr" aria-pressed="false">Français</button>
+            <a class="language-menu-attribution" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Tarjumaad: Google</a>
+          </div>
+          <div id="google_translate_element" class="translate-engine" aria-hidden="true"></div>
+        </div>
+        <button class="menu-toggle" type="button" aria-label="Open page menu" aria-expanded="false" aria-haspopup="true" aria-controls="primary-nav">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+          <span id="menu-label">Menu</span>
+        </button>
+      </div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Menu-ga adeegyada" aria-hidden="true" inert>
+        <div class="nav-menu-heading">SAHAN AUTO CAR Services</div>
+        <a href="#home" data-route="home" aria-current="page"><svg class="icon nav-link-icon"><use href="#i-car"></use></svg>Home</a>
+        <div class="nav-service-grid" aria-label="SAHAN AUTO CAR services">
+          <a class="nav-service-card" href="#used" data-route="used">
+            <span class="nav-service-thumb"><img src="./assets/sahan-showroom.png" alt="Gawaadhida la isticmaalay"></span>
+            <span class="nav-service-copy"><strong>Used Cars</strong><small>Find the vehicle that fits your needs</small></span>
+          </a>
+          <a class="nav-service-card" href="#rentals" data-route="rentals">
+            <span class="nav-service-thumb"><img src="./assets/delivery-van.png" alt="Gawaadhida kirada"></span>
+            <span class="nav-service-copy"><strong>Rental Cars</strong><small>Choose a car for travel or business</small></span>
+          </a>
+          <a class="nav-service-card" href="#accessories" data-route="accessories">
+            <span class="nav-service-thumb"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=320&amp;q=80" alt="Agabka gaadhiga"></span>
+            <span class="nav-service-copy"><strong>Car Accessories</strong><small>Quality parts for care and maintenance</small></span>
+          </a>
+          <a class="nav-service-card" href="#learning" data-route="learning" data-section="verification">
+            <span class="nav-service-thumb"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=320&amp;q=80" alt="Barashada iyo shahaadooyinka"></span>
+            <span class="nav-service-copy"><strong>Learning &amp; Certificates</strong><small>Learn to drive and verify certificates</small></span>
+          </a>
+        </div>
+        <div class="nav-menu-footer">
+          <span>Page appearance</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Enable dark mode">
+            <svg class="icon" aria-hidden="true"><use id="theme-icon" href="#i-moon"></use></svg>
+            <span id="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-view" data-page="home">
+      <section class="hero">
+        <div class="hero-content">
+          <section class="hero-carousel" id="vehicle-carousel" hidden role="region" aria-roledescription="carousel" aria-label="Xayaysiisyada alaabta SAHAN AUTO CAR">
+            <div class="carousel-image-wrap">
+              <img class="carousel-image" id="carousel-image" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Toyota Land Cruiser cad">
+              <span class="carousel-tag" id="carousel-tag">La hubiyey</span>
+              <span class="carousel-counter" id="carousel-counter">01 / 04</span>
+            </div>
+            <div class="carousel-body">
+              <div id="carousel-live" aria-live="off">
+                <p class="carousel-kicker">Verified Vehicle</p>
+                <div class="carousel-title-row"><h2 class="carousel-title" id="carousel-title">Toyota Land Cruiser</h2><span class="carousel-price" id="carousel-price">$42,000</span></div>
+                <p class="carousel-specs" id="carousel-specs">2018 · 4x4 · Otomaatig · 82,000 km · Baasiin</p>
+              </div>
+              <div class="carousel-footer">
+                <a class="carousel-link" href="#used" data-route="used">Eeg dhammaan gawaadhida <span aria-hidden="true">→</span></a>
+                <div class="carousel-controls" role="group" aria-label="Xakamaynta gawaarida carousel-ka">
+                  <button class="carousel-nav" id="carousel-prev" type="button" aria-label="Gaadhigii hore"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                  <div class="carousel-dots" id="carousel-dots" role="group" aria-label="Dooro gaadhi"></div>
+                  <button class="carousel-nav" id="carousel-next" type="button" aria-label="Ka gudub gaadhigan"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="hero-main">
+            <p class="eyebrow">Welcome to SAHAN AUTO CAR</p>
+            <h1>Your next journey<br><span>starts here.</span></h1>
+            <p class="hero-copy">Buy or rent a car, find quality accessories, and learn to drive — all in one place.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#used" data-route="used">Browse cars <svg class="icon small" aria-hidden="true"><use href="#i-car"></use></svg></a>
+              <a class="btn btn-light" href="#rentals" data-route="rentals">Rent a car</a>
+            </div>
+            <div class="hero-trust">
+              <span><svg class="icon small"><use href="#i-check"></use></svg>Verified vehicles</span>
+              <span><svg class="icon small"><use href="#i-shield"></use></svg>Safe &amp; guaranteed</span>
+              <span><svg class="icon small"><use href="#i-star"></use></svg>Trusted service</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="container search-shell">
+        <form class="search-panel" id="home-search">
+          <div class="search-tabs" role="tablist" aria-label="Service type">
+            <button class="search-tab active" type="button" data-mode="used" role="tab" aria-selected="true"><svg class="icon small"><use href="#i-car"></use></svg>Buy</button>
+            <button class="search-tab" type="button" data-mode="rentals" role="tab" aria-selected="false"><svg class="icon small"><use href="#i-calendar"></use></svg>Rent</button>
+            <button class="search-tab" type="button" data-mode="accessories" role="tab" aria-selected="false"><svg class="icon small"><use href="#i-wrench"></use></svg>Accessories</button>
+            <button class="search-tab" type="button" data-mode="learning" role="tab" aria-selected="false"><svg class="icon small"><use href="#i-book"></use></svg>Learning</button>
+          </div>
+          <div class="search-fields">
+            <div class="field"><label for="home-query">What are you looking for?</label><div class="control"><svg class="icon small"><use href="#i-search"></use></svg><input id="home-query" placeholder="Example: Toyota Prado"></div></div>
+            <div class="field"><label for="home-type">Vehicle type</label><div class="control"><select id="home-type"><option value="">All types</option><option value="4x4">4x4</option><option value="Sedan">Sedan</option><option value="Pickup">Pickup</option></select></div></div>
+            <div class="field"><label for="home-budget">Budget</label><div class="control"><select id="home-budget"><option value="">Any price</option><option value="10000">Under $10,000</option><option value="25000">Under $25,000</option><option value="40000">Under $40,000</option></select></div></div>
+            <button class="btn search-submit" type="submit"><svg class="icon small"><use href="#i-search"></use></svg>Search</button>
+          </div>
+        </form>
+      </div>
+      <section class="section services-parallax">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Our Services</p><h2>Everything for your car</h2><p>Choose the service you need and take the next step with confidence.</p></div></div>
+          <div class="service-grid">
+            <a class="service-card" href="#used" data-route="used"><span class="service-card-media"><img src="./assets/sahan-showroom.png" alt="Used cars"></span><span class="service-icon"><svg class="icon large"><use href="#i-car"></use></svg></span><h3>Used Cars</h3><p>Carefully selected vehicles with verified details.</p><span class="text-link">Browse cars <span aria-hidden="true">→</span></span></a>
+            <a class="service-card" href="#rentals" data-route="rentals"><span class="service-card-media"><img src="./assets/delivery-van.png" alt="Rental cars"></span><span class="service-icon"><svg class="icon large"><use href="#i-calendar"></use></svg></span><h3>Rental Cars</h3><p>Choose a vehicle for your journey or business needs.</p><span class="text-link">Find a rental <span aria-hidden="true">→</span></span></a>
+            <a class="service-card" href="#accessories" data-route="accessories"><span class="service-card-media"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Car accessories"></span><span class="service-icon"><svg class="icon large"><use href="#i-wrench"></use></svg></span><h3>Car Accessories</h3><p>Quality parts and accessories for your vehicle.</p><span class="text-link">Browse accessories <span aria-hidden="true">→</span></span></a>
+            <a class="service-card" href="#learning" data-route="learning"><span class="service-card-media"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&amp;fit=crop&amp;w=700&amp;q=82" alt="Driving learning and certificates"></span><span class="service-icon"><svg class="icon large"><use href="#i-book"></use></svg></span><h3>Learning &amp; Certificates</h3><p>Learn to drive and verify your certificate online.</p><span class="text-link">Learn more <span aria-hidden="true">→</span></span></a>
+          </div>
+        </div>
+      </section>
+      <section class="parallax-band parallax-first" aria-label="SAHAN AUTO CAR iyo adeegga gawaadhida">
+        <div class="parallax-content">
+          <p class="eyebrow">Safar wanaagsan wuxuu ka bilaabmaa doorasho sax ah</p>
+          <h2>Gaadhigaaga xiga, kalsooni ku dooro.</h2>
+          <p>Gawaadhi la xushay, adeeg kuu dhow iyo taageero kaa caawinaysa tallaabo kasta.</p>
+        </div>
+      </section>
+      <section class="section section-white services-parallax" id="featured">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Doorasho gaar ah</p><h2>Gawaadhi kuu diyaar ah</h2><p>Ka eeg qaar ka mid ah gawaadhida iibka ah. Hoos u sii soco si aad u aragto dhammaan adeegyada.</p></div><a class="text-link" href="#used" data-route="used">Dhammaan gawaadhida <span aria-hidden="true">→</span></a></div>
+          <p class="catalog-loading" data-catalog-loading="home-featured-cars" role="status">Xogta iibka waa la soo rarayaa...</p>
+          <div class="vehicle-grid" id="home-featured-cars" hidden>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Toyota Land Cruiser cad oo waddada saaran"><span class="vehicle-tag">La hubiyey</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Land Cruiser</h3><span class="vehicle-price">$42,000</span></div><p class="vehicle-subtitle">2018 · 4x4 · Otomaatig</p><div class="vehicle-meta"><span>82,000 km</span><span>Shidaal: Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Toyota Hilux oo bannaanka taagan"><span class="vehicle-tag">Qiimo fiican</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Hilux Double Cab</h3><span class="vehicle-price">$26,500</span></div><p class="vehicle-subtitle">2017 · 4x4 · Otomaatig</p><div class="vehicle-meta"><span>93,200 km</span><span>Shidaal: Diesel</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Hyundai Elantra sedan"><span class="vehicle-tag">La hubiyey</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Hyundai Elantra</h3><span class="vehicle-price">$12,800</span></div><p class="vehicle-subtitle">2019 · Sedan · Otomaatig</p><div class="vehicle-meta"><span>54,600 km</span><span>Shidaal: Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Gaadhi casri ah oo la soo bandhigay"><span class="vehicle-tag">4x4</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Nissan Patrol</h3><span class="vehicle-price">$31,000</span></div><p class="vehicle-subtitle">2016 · 4x4 · Otomaatig</p><div class="vehicle-meta"><span>108,000 km</span><span>Shidaal: Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="parallax-band parallax-second" aria-label="Gaadiid diyaar u ah safarka">
+        <div class="parallax-content">
+          <p class="eyebrow">Waddo kasta, safar cusub</p>
+          <h2>Ka bilow maanta qorshahaaga xiga.</h2>
+          <p>Iibso, kirayso ama hel agabka ku habboon baahidaada.</p>
+        </div>
+      </section>
+      <section class="section section-white home-showcase services-parallax" id="home-rentals">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Kiraysi kuu fudud</p><h2>Gawaadhi kiraysi oo diyaar kuu ah</h2><p>Ka dooro gaadhi ku habboon safarkaaga iyo muddada aad u baahan tahay.</p></div><a class="text-link" href="#rentals" data-route="rentals">Dhammaan gawaadhida kirada <span aria-hidden="true">→</span></a></div>
+          <p class="catalog-loading" data-catalog-loading="home-featured-rentals" role="status">Xogta kirada waa la soo rarayaa...</p>
+          <div class="fleet-grid" id="home-featured-rentals" hidden>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Toyota Prado nooca SUV"><span class="vehicle-tag">Doorashada qoyska</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Prado</h3><span class="vehicle-price">$45<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.9</span><span>7 kursi</span><span>4x4</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Toyota Vitz yar oo magaalada ku habboon"><span class="vehicle-tag">Dhaqaale</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Vitz</h3><span class="vehicle-price">$20<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.8</span><span>5 kursi</span><span>Otomaatig</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Nissan X-Trail oo safar u diyaarsan"><span class="vehicle-tag">Raaxo</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Nissan X-Trail</h3><span class="vehicle-price">$35<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.9</span><span>5 kursi</span><span>Amni &amp; dammaanad</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="parallax-band parallax-accessories" aria-label="Agabka iyo daryeelka gaadhiga">
+        <div class="parallax-content">
+          <p class="eyebrow">Daryeelka gaadhigaaga</p>
+          <h2>Agab tayo leh, safar kalsooni leh.</h2>
+          <p>Hel agabka kaa caawinaya dayactirka iyo ilaalinta gaadhigaaga.</p>
+        </div>
+      </section>
+      <section class="section home-showcase services-parallax" id="home-accessories">
+        <div class="container">
+          <div class="section-heading"><div><p class="eyebrow">Agab la xushay</p><h2>Agabka gaadhiga</h2><p>Qalab muhiim u ah dayactirka iyo daryeelka joogtada ah ee gaadhigaaga.</p></div><a class="text-link" href="#accessories" data-route="accessories">Dhammaan agabka <span aria-hidden="true">→</span></a></div>
+          <p class="catalog-loading" data-catalog-loading="home-featured-accessories" role="status">Xogta agabka waa la soo rarayaa...</p>
+          <div class="vehicle-grid home-accessories-grid" id="home-featured-accessories" hidden>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Taayirro iyo qalabka gaadhiga"><span class="vehicle-tag">Agab tayo leh</span></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Taayirro tayo leh</h3><span class="vehicle-price">Laga bilaabo $85</span></div><p class="vehicle-subtitle">Taayirro adkaysi leh oo ku habboon waddooyinka kala duwan.</p><div class="vehicle-meta"><span>Qalab gaadhi</span><span>Tayo la xushay</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Batari iyo qaybaha dayactirka gaadhiga"><span class="vehicle-tag">Agab tayo leh</span></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Batari gaadhi</h3><span class="vehicle-price">Laga bilaabo $65</span></div><p class="vehicle-subtitle">Batariyo la isku hallayn karo oo leh awood ku habboon gaadhigaaga.</p><div class="vehicle-meta"><span>Qaybta korontada</span><span>Dayactir</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Saliidda matoorka gaadhiga"><span class="vehicle-tag">Daryeelka matoorka</span></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Saliidda matoorka</h3><span class="vehicle-price">Laga bilaabo $12</span></div><p class="vehicle-subtitle">Saliid tayo leh oo ka caawisa ilaalinta iyo shaqada matoorka.</p><div class="vehicle-meta"><span>Dayactir</span><span>Daryeel joogto ah</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+            <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Shaandheeyeyaasha gaadhiga"><span class="vehicle-tag">Dayactir</span></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Shaandheeyeyaasha</h3><span class="vehicle-price">Laga bilaabo $9</span></div><p class="vehicle-subtitle">Shaandheeyeyaasha hawada iyo saliidda ee daryeelka joogtada ah.</p><div class="vehicle-meta"><span>Hawo</span><span>Saliid</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="trust-strip"><div class="container trust-items">
+        <div class="trust-item"><span><svg class="icon"><use href="#i-shield"></use></svg></span><div><strong>Safety &amp; checks</strong><small>Verified vehicles</small></div></div>
+        <div class="trust-item"><span><svg class="icon"><use href="#i-check"></use></svg></span><div><strong>Clear pricing</strong><small>Easy-to-understand details</small></div></div>
+        <div class="trust-item"><span><svg class="icon"><use href="#i-phone"></use></svg></span><div><strong>Helpful support</strong><small>We guide your choice</small></div></div>
+        <div class="trust-item"><span><svg class="icon"><use href="#i-star"></use></svg></span><div><strong>Great experience</strong><small>Simple and reliable service</small></div></div>
+      </div></section>
+      <section class="parallax-band parallax-welcome" aria-label="Welcome to SAHAN AUTO CAR">
+        <div class="parallax-content">
+          <p class="eyebrow">HAL MEEL · ADEEGYO BADAN</p>
+          <h2>Welcome to SAHAN AUTO CAR</h2>
+          <p>Iibso, kirayso, hel agab tayo leh, kuna baro wadista hal meel.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="page-view" data-page="used" hidden>
+      <div class="page-banner"><div class="container"><div class="breadcrumbs"><a href="#home" data-route="home">Hoyga</a><span>/</span><span>Gawaadhida la isticmaalay</span></div><h1>Gawaadhi la hubiyey, qiimo kuu qalma.</h1><p>Dooro gaadhiga kugu habboon, isbarbar dhig xogtiisa, kadib nala soo xiriir si aad u hesho faahfaahinta.</p></div></div>
+      <section class="catalog-section"><div class="container catalog-layout">
+        <aside class="filter-panel">
+          <div class="filter-options">
+            <div class="filter-heading"><h2>Shaandhee natiijooyinka</h2><button type="button" id="clear-filters">Nadiifi</button></div>
+            <div class="filter-group"><label for="filter-type">Nooca baabuurka</label><select id="filter-type"><option value="">Dhammaan noocyada</option><option value="4x4">4x4</option><option value="Sedan">Sedan</option><option value="Pickup">Pickup</option></select></div>
+            <div class="filter-group"><label>Qiimaha ($)</label><div class="price-inputs"><input id="min-price" type="number" min="0" placeholder="Ugu yar" aria-label="Qiimaha ugu yar"><input id="max-price" type="number" min="0" placeholder="Ugu badan" aria-label="Qiimaha ugu badan"></div></div>
+            <div class="filter-group"><label for="filter-year">Sannadka</label><select id="filter-year"><option value="">Dhammaan sannadaha</option><option value="2019">2019 iyo ka cusub</option><option value="2016">2016–2018</option><option value="older">2015 iyo ka hor</option></select></div>
+            <div class="filter-group"><label for="filter-mileage">Masaafada la maray</label><select id="filter-mileage"><option value="">Dhammaan masaafadaha</option><option value="50000">Ka yar 50,000 km</option><option value="100000">Ka yar 100,000 km</option></select><div class="range-wrap"><input type="range" min="0" max="200000" value="200000" aria-label="Xadka masaafada"><div class="range-labels"><span>0 km</span><span id="mileage-value">200,000 km</span></div></div></div>
+          </div>
+        </aside>
+        <div class="catalog-main">
+          <div class="results-head"><div><h2>Gawaadhida iibka ah</h2><p><span id="result-count">...</span> gaadhi ayaa liiska ku jira</p></div><select id="sort-vehicles" aria-label="Kala hormari gawaadhida"><option value="newest">Ugu cusub</option><option value="low">Qiimaha: hoose ilaa sare</option><option value="high">Qiimaha: sare ilaa hoose</option></select></div>
+          <p class="catalog-loading" data-catalog-loading="used-grid" role="status">Xogta iibka waa la soo rarayaa...</p>
+          <div class="vehicle-grid catalog-grid" id="used-grid" hidden>
+            <article class="vehicle-card" data-price="42000" data-year="2018" data-type="4x4" data-mileage="82000" data-name="Toyota Land Cruiser 2018"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Toyota Land Cruiser cad"><span class="vehicle-tag">La hubiyey</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Land Cruiser</h3><span class="vehicle-price">$42,000</span></div><p class="vehicle-subtitle">2018 · 4x4 · Otomaatig</p><div class="vehicle-meta"><span>82,000 km</span><span>Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card" data-price="26500" data-year="2017" data-type="Pickup" data-mileage="93200" data-name="Toyota Hilux Double Cab 2017"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Toyota Hilux Double Cab"><span class="vehicle-tag">Qiimo fiican</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Toyota Hilux Double Cab</h3><span class="vehicle-price">$26,500</span></div><p class="vehicle-subtitle">2017 · Pickup · Otomaatig</p><div class="vehicle-meta"><span>93,200 km</span><span>Diesel</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card" data-price="12800" data-year="2019" data-type="Sedan" data-mileage="54600" data-name="Hyundai Elantra 2019"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Hyundai Elantra sedan"><span class="vehicle-tag">La hubiyey</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Hyundai Elantra</h3><span class="vehicle-price">$12,800</span></div><p class="vehicle-subtitle">2019 · Sedan · Otomaatig</p><div class="vehicle-meta"><span>54,600 km</span><span>Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+            <article class="vehicle-card" data-price="31000" data-year="2016" data-type="4x4" data-mileage="108000" data-name="Nissan Patrol 2016"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Nissan Patrol oo jidka taagan"><span class="vehicle-tag">4x4</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h3 class="vehicle-title">Nissan Patrol</h3><span class="vehicle-price">$31,000</span></div><p class="vehicle-subtitle">2016 · 4x4 · Otomaatig</p><div class="vehicle-meta"><span>108,000 km</span><span>Baasiin</span></div><div class="vehicle-actions"><button class="btn" type="button" data-vehicle-sell>Sell</button></div></div></article>
+          </div>
+          <div class="empty-state" id="empty-state">Wax gaadhi ah oo ku habboon shaandhaynta lama helin. Isku day qiime ama nooc kale.</div>
+        </div>
+      </div></section>
+    </section>
+
+    <section class="page-view" data-page="rentals" hidden>
+      <div class="container rental-intro">
+        <div class="rental-heading"><div><p class="eyebrow">Safarkaaga noo daa</p><h1>Kirayso gaadhi kugu habboon.</h1><p>Dooro goobta iyo taariikhda; gaadhiga kugu habboon ayaad ka heli doontaa.</p></div><span class="safety-note"><svg class="icon"><use href="#i-shield"></use></svg>Amni &amp; dammaanad</span></div>
+        <form class="booking-panel" id="booking-form">
+          <div class="field"><label for="rental-customer-name">Magacaaga</label><div class="control"><input id="rental-customer-name" maxlength="100" placeholder="Magaca oo buuxa" required></div></div>
+          <div class="field"><label for="rental-customer-phone">Telefoonka</label><div class="control"><input id="rental-customer-phone" type="tel" maxlength="32" placeholder="+252..." required></div></div>
+          <div class="field"><label for="rental-location">Goobta</label><div class="control"><svg class="icon small"><use href="#i-pin"></use></svg><input id="rental-location" placeholder="Magaalada ama goobta" required></div></div>
+          <div class="field"><label for="rental-date">Taariikhda</label><div class="control"><svg class="icon small"><use href="#i-calendar"></use></svg><input id="rental-date" type="date" required></div></div>
+          <div class="field"><label for="rental-days">Muddada</label><div class="control"><select id="rental-days"><option>1 maalin</option><option>3 maalmood</option><option>7 maalmood</option><option>14 maalmood</option></select></div></div>
+          <button class="btn" type="submit"><svg class="icon small"><use href="#i-search"></use></svg>Dir codsi kiraysi</button>
+        </form>
+      </div>
+      <section class="fleet-section"><div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Gawaadhida kirada</p><h2>Diyaar u ah safarkaaga</h2><p>Dooro nooca gaadhiga iyo qiimaha kugu habboon.</p></div></div>
+        <p class="catalog-loading" data-catalog-loading="rental-grid" role="status">Xogta kirada waa la soo rarayaa...</p>
+        <div class="fleet-grid" id="rental-grid" hidden>
+          <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Toyota Prado nooca SUV"><span class="vehicle-tag">Doorashada qoyska</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h2 class="vehicle-title">Toyota Prado</h2><span class="vehicle-price">$45<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.9</span><span>7 kursi</span><span>4x4</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+          <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Toyota Vitz yar oo magaalada ku habboon"><span class="vehicle-tag">Dhaqaale</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h2 class="vehicle-title">Toyota Vitz</h2><span class="vehicle-price">$20<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.8</span><span>5 kursi</span><span>Otomaatig</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+          <article class="vehicle-card"><div class="vehicle-image"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Nissan X-Trail oo safar u diyaarsan"><span class="vehicle-tag">Raaxo</span><button class="heart" type="button" aria-label="Ku dar kuwa la jecel yahay" aria-pressed="false"><svg class="icon"><use href="#i-heart"></use></svg></button></div><div class="vehicle-body"><div class="vehicle-topline"><h2 class="vehicle-title">Nissan X-Trail</h2><span class="vehicle-price">$35<small style="font:500 10px 'DM Sans',sans-serif;color:#748195"> / maalintii</small></span></div><div class="rental-perks"><span><svg class="icon"><use href="#i-star"></use></svg>4.9</span><span>5 kursi</span><span>Amni &amp; dammaanad</span></div><div class="vehicle-actions"><button class="btn" type="button" data-item-detail data-item-category="rental">Kireyso hadda</button></div></div></article>
+        </div>
+      </div></section>
+    </section>
+
+    <section class="page-view" data-page="accessories" hidden>
+      <div class="page-banner"><div class="container"><div class="breadcrumbs"><a href="#home" data-route="home">Hoyga</a><span>/</span><span>Agabka gawaadhida</span></div><h1>Agab tayo leh, daryeel la hubo.</h1><p>Hel qaybaha iyo waxyaabaha muhiimka u ah dayactirka gaadhigaaga. Nala soo xiriir si loo xaqiijiyo nooca ku habboon.</p></div></div>
+      <section class="container accessories-intro">
+        <div class="results-head"><div><h2>Agabka la xushay</h2><p>Qaybo muhiim u ah dayactirka iyo badbaadada gaadhiga.</p></div><div class="control" style="max-width:260px"><svg class="icon small"><use href="#i-search"></use></svg><input id="accessory-search" placeholder="Raadi agab..."></div></div>
+      </section>
+      <p class="catalog-loading" data-catalog-loading="accessories-grid" role="status">Xogta agabka waa la soo rarayaa...</p>
+      <section class="container accessories-grid" id="accessories-grid" hidden>
+        <article class="accessory-card" data-accessory="taayir taayirrada wheel tire"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Qalab iyo qaybaha gaadhiga"><div class="accessory-body"><h2>Taayirro tayo leh</h2><p>Taayirro adkaysi leh oo ku habboon waddooyinka kala duwan.</p><div class="accessory-bottom"><strong>Laga bilaabo $85</strong><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+        <article class="accessory-card" data-accessory="batari battery"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Dayactirka iyo agabka gaadhiga"><div class="accessory-body"><h2>Batari gaadhi</h2><p>Batariyo la isku hallayn karo oo leh awood ku habboon gaadhigaaga.</p><div class="accessory-bottom"><strong>Laga bilaabo $65</strong><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+        <article class="accessory-card" data-accessory="saliid engine oil"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Saliid iyo qaybaha matoorka"><div class="accessory-body"><h2>Saliidda matoorka</h2><p>Saliid tayo leh oo ka caawisa ilaalinta iyo shaqada matoorka.</p><div class="accessory-bottom"><strong>Laga bilaabo $12</strong><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+        <article class="accessory-card" data-accessory="filter hawo oil filter"><img src="https://images.unsplash.com/photo-1599256872237-5dcc0fbe9668?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Qaybo dayactir gaadhi"><div class="accessory-body"><h2>Shaandheeyeyaasha</h2><p>Shaandheeyeyaasha hawada iyo saliidda ee daryeelka joogtada ah.</p><div class="accessory-bottom"><strong>Laga bilaabo $9</strong><button class="btn" type="button" data-item-detail data-item-category="accessory">Weydii</button></div></div></article>
+      </section>
+    </section>
+
+    <section class="page-view" data-page="learning" hidden>
+      <div class="page-banner"><div class="container"><div class="breadcrumbs"><a href="#home" data-route="home">Hoyga</a><span>/</span><span>Barasho &amp; shahaado</span></div><h1>Baro wadista, kalsooni ku wad.</h1><p>Tababar habaysan oo kaa caawinaya inaad u kaxayso si masuuliyad iyo badbaado leh.</p></div></div>
+      <section class="container learning-intro">
+        <div class="section-heading"><div><p class="eyebrow">Koorsooyinka wadista</p><h2>Dooro heerka kugu habboon</h2><p>Casharro la fahmi karo iyo tababar ay bixiyaan macallimiin khibrad leh.</p></div></div>
+        <p class="catalog-loading" data-catalog-loading="course-grid" role="status">Xogta koorsooyinka waa la soo rarayaa...</p>
+        <div class="course-grid" id="course-grid" hidden>
+          <article class="course-card"><div class="course-icon"><svg class="icon large"><use href="#i-car"></use></svg></div><div class="course-content"><h2>Heerka Koowaad</h2><p>Baabuurta yaryar · Ku habboon qofka bilaabaya barashada wadista.</p><ul><li>Aasaaska iyo xakamaynta gaadhiga</li><li>Xeerarka iyo badbaadada waddada</li><li>Tababar la socda macallin</li></ul><div class="course-footer"><span class="course-price">$60 <small>/ 4 toddobaad</small></span><button class="btn" type="button" data-message="Nala soo xiriir si aad boos uga qabsato koorsada Heerka Koowaad.">Is-diiwaangeli</button></div></div></article>
+          <article class="course-card"><div class="course-icon"><svg class="icon large"><use href="#i-car"></use></svg></div><div class="course-content"><h2>Heerka Sare</h2><p>Gawaadhida waaweyn · Tababar dheeraad ah oo darawal khibrad leh loogu talagalay.</p><ul><li>Farsamooyinka gaadiidka culus</li><li>Maaraynta waddooyinka kala duwan</li><li>Badbaado iyo masuuliyad</li></ul><div class="course-footer"><span class="course-price">$60 <small>/ 4 toddobaad</small></span><button class="btn" type="button" data-message="Nala soo xiriir si aad boos uga qabsato koorsada Heerka Sare.">Is-diiwaangeli</button></div></div></article>
+        </div>
+      </section>
+      <section class="container verification-section" id="verification">
+        <div class="section-heading"><div><p class="eyebrow">Hubin rasmi ah</p><h2>Xaqiijinta shahaadada</h2><p>Geli lambarka ku qoran shahaadada si aad u bilowdo xaqiijinta.</p></div></div>
+        <div class="verification-card">
+          <div class="certificate-paper">
+            <div class="certificate-seal"><svg class="icon large"><use href="#i-car"></use></svg></div>
+            <div class="certificate-name">SAHAN <span>AUTO CAR</span></div>
+            <small>SHAHAADADA WADISTA</small>
+            <h3>SHAHAADO CADAYN</h3>
+            <p>Shahaadooyinka firfircoon ee maamulka diiwaangeliyo ayaa lagu xaqiijin karaa lambarkooda.</p>
+            <div class="certificate-code" aria-hidden="true">ID</div>
+          </div>
+          <div class="verify-content">
+            <p class="eyebrow">Xaqiijin ammaan ah</p>
+            <h2>Hubi shahaadadaada</h2>
+            <p>Geli lambarka caddeynta (Verification ID) ee ku qoran shahaadada si nidaamku Firestore uga hubiyo diiwaanka SAHAN.</p>
+            <form class="verify-form" id="verify-form">
+              <label for="verification-id">Lambarka caddeynta</label>
+              <div class="verify-row"><input id="verification-id" name="verification-id" placeholder="Tusaale: SA-2025-00124" required pattern="[A-Za-z0-9\-]{5,24}" title="Geli lambar ka kooban 5 ilaa 24 xaraf, lambar ama jiitin."><button class="btn btn-navy" type="submit">Xaqiiji</button></div>
+              <output class="verify-result" id="verify-result" aria-live="polite"></output>
+            </form>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand" href="#home" data-route="home"><span class="brand-mark"><img class="brand-logo" src="./assets/scren%20logo.jpeg" alt="" aria-hidden="true"></span><span><span class="brand-name">SAHAN AUTO CAR</span><span class="brand-tag">ONE PLACE · MANY SERVICES</span></span></a><p>Find cars, rentals, accessories, and driving courses in one place.</p></div>
+        <div class="footer-column"><h2>Services</h2><a href="#used" data-route="used">Used Cars</a><a href="#rentals" data-route="rentals">Rental Cars</a><a href="#accessories" data-route="accessories">Car Accessories</a><a href="#learning" data-route="learning">Learning &amp; Certificates</a></div>
+        <div class="footer-column"><h2>Information</h2><a href="#home" data-route="home">About SAHAN</a><a href="#rentals" data-route="rentals">Safety &amp; Warranty</a><a href="#learning" data-route="learning" data-section="verification">Certificate Verification</a></div>
+        <div class="footer-column"><h2>Contact</h2><a href="tel:+252636122192">+252 63 6122192</a><a href="mailto:info@sahanauto.example">info@sahanauto.example</a><a href="#home" data-route="home">Hargeisa, Somaliland</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> SAHAN AUTO CAR. Xuquuqdu way dhowran tahay.</span><span>Iib · Kiro · Agab · Barasho</span></div>
+    </div>
+  </footer>
+  <a class="whatsapp-fab" href="https://wa.me/252636122192?text=Asc%20SAHAN%20AUTO%20CAR%2C%20waxaan%20rabaa%20inaan%20wax%20ka%20weydiiyo%20iibka%2C%20kirada%2C%20agabka%20ama%20shahaadada.%20Fadlan%20faahfaahin%20i%20sii." target="_blank" rel="noopener noreferrer" aria-label="Nala soo xiriir WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3a12.8 12.8 0 0 0-10.9 19.51L3.4 29l6.67-1.75A12.8 12.8 0 1 0 16.02 3Zm0 23.42a10.56 10.56 0 0 1-5.38-1.47l-.39-.23-3.96 1.04 1.06-3.86-.25-.4a10.58 10.58 0 1 1 8.92 4.92Zm5.81-7.93c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.22.32-.82 1.03-1 1.24-.18.22-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.84-1.59-1.88-1.77-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.22-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.64s1.13 3.07 1.29 3.28c.16.22 2.22 3.39 5.38 4.75.75.33 1.33.52 1.79.67.75.24 1.43.21 1.97.13.6-.09 1.88-.77 2.14-1.51.27-.75.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z"/></svg>
+    <span class="whatsapp-tooltip" aria-hidden="true">Nala soo xiriir WhatsApp</span>
+  </a>
+  <script>
+    window.googleTranslateElementInit = function () {
+      if (!window.google || !window.google.translate || !window.google.translate.TranslateElement) {
+        window.googleTranslateFailed = true;
+        return;
+      }
+      var languageDirectionObserver = new MutationObserver(function () {
+        document.documentElement.dir = document.documentElement.lang === "ar" ? "rtl" : "ltr";
+      });
+      languageDirectionObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+      new window.google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "so,en,ar,fr",
+        autoDisplay: false
+      }, "google_translate_element");
+    };
+    var googleTranslateScript = document.createElement("script");
+    googleTranslateScript.async = true;
+    googleTranslateScript.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    googleTranslateScript.onerror = function () { window.googleTranslateFailed = true; };
+    document.head.appendChild(googleTranslateScript);
+  </script>
+  <div class="vehicle-detail-overlay" id="vehicle-detail" hidden>
+    <section class="vehicle-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <header class="detail-header">
+        <button class="detail-back" id="detail-back" type="button"><svg class="icon"><use href="#i-chevron-left"></use></svg>Back</button>
+        <span id="detail-heading">Faahfaahinta gaadhiga</span>
+      </header>
+      <div class="detail-content">
+        <section class="detail-gallery" id="detail-gallery" aria-label="Sawirrada gaadhiga">
+          <div class="detail-main-photo">
+            <img id="detail-main-image" alt="">
+            <span class="detail-image-count" id="detail-image-count"></span>
+            <button class="detail-gallery-nav detail-gallery-prev" id="detail-prev" type="button" aria-label="Sawirkii hore"><svg class="icon"><use href="#i-chevron-left"></use></svg></button>
+            <button class="detail-gallery-nav detail-gallery-next" id="detail-next" type="button" aria-label="Sawirka xiga"><svg class="icon"><use href="#i-chevron-right"></use></svg></button>
+            <span class="detail-image-label" id="detail-image-label"></span>
+          </div>
+          <div class="detail-thumbnails" id="detail-thumbnails" role="group" aria-label="Sawirrada gaadhiga"></div>
+        </section>
+        <aside class="detail-info">
+          <p class="detail-tag" id="detail-tag"></p>
+          <h1 id="detail-title"></h1>
+          <p class="detail-specs" id="detail-specs"></p>
+          <div class="detail-price-row">
+            <button class="detail-add-item" id="add-accessory-item" type="button" aria-pressed="false" hidden>Add item</button>
+            <div class="detail-price" id="detail-price"></div>
+          </div>
+          <section class="selected-items-panel" id="selected-items-panel" aria-label="Alaabta la doortay" hidden>
+            <div class="selected-items-heading"><span>Alaabta aad dooratay</span><span id="selected-items-count"></span></div>
+            <ul class="selected-items-list" id="selected-items-list"></ul>
+          </section>
+          <a class="detail-whatsapp" href="https://wa.me/252636122192?text=Asc%20SAHAN%20AUTO%20CAR%2C%20waxaan%20rabaa%20inaan%20wax%20ka%20weydiiyo%20iibka%2C%20kirada%2C%20agabka%20ama%20shahaadada.%20Fadlan%20faahfaahin%20i%20sii." target="_blank" rel="noopener noreferrer" aria-label="Nala soo xiriir WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.54A9.95 9.95 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.03.92.93-2.95-.2-.31A8.12 8.12 0 1 1 12.04 20.1Zm4.45-6.08c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.58.25 1.03.4 1.38.52.58.18 1.1.16 1.51.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+            <span>Ku qor WhatsApp</span>
+          </a>
+          <form class="detail-request-form" id="item-request-form">
+            <input type="hidden" id="request-item-id">
+            <input type="hidden" id="request-item-title">
+            <input type="hidden" id="request-item-type">
+            <input type="hidden" id="request-selected-items">
+            <div><label for="request-customer-name">Magacaaga</label><input id="request-customer-name" maxlength="100" required></div>
+            <div><label for="request-customer-phone">Telefoonka</label><input id="request-customer-phone" type="tel" maxlength="32" placeholder="+252..." required></div>
+            <div><label for="request-message">Fariintaada</label><textarea id="request-message" maxlength="1200" placeholder="Noo sheeg su'aashaada ama faahfaahinta aad rabto..." required></textarea></div>
+            <button class="btn" type="submit">U dir codsiga maamulka</button>
+          </form>
+          <p class="detail-contact-note">Codsiga waxaa arki kara maamulka oo keliya.</p>
+        </aside>
+      </div>
+      <section class="detail-request-success" id="detail-request-success" role="status" aria-live="polite" hidden>
+        <span class="detail-success-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="m9 18 6 6L27 12"></path></svg></span>
+        <h2 tabindex="-1">Dalabka waa la gudbiyay</h2>
+        <p>Fadlan jawaab filo dhawaan. Maamulka ayaa kula soo xiriiri doona.</p>
+      </section>
+      <section class="detail-request-loading" id="detail-request-loading" role="status" aria-live="polite" hidden>
+        <div class="detail-loading-track" aria-hidden="true"><span class="detail-loading-car"><img src="./assets/delivery-van.png" alt=""></span></div>
+        <p>Codsigaaga waa la gudbinayaa...</p>
+      </section>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var pageTitles = {
+        home: "Home",
+        used: "Used Cars",
+        rentals: "Rental Cars",
+        accessories: "Car Accessories",
+        learning: "Learning & Certificates"
+      };
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      var activeMode = "used";
+      var currentQuery = "";
+      var pageViews = Array.from(document.querySelectorAll(".page-view"));
+      var routeLinks = Array.from(document.querySelectorAll("[data-route]"));
+      var navLinks = Array.from(document.querySelectorAll(".primary-nav [data-route], .header-shortcuts [data-route]"));
+      var nav = document.getElementById("primary-nav");
+      var menuToggle = document.querySelector(".menu-toggle");
+      var menuLabel = document.getElementById("menu-label");
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeIcon = document.getElementById("theme-icon");
+      var themeLabel = document.getElementById("theme-label");
+      var languageControl = document.getElementById("language-control");
+      var languageToggle = document.getElementById("language-toggle");
+      var languageMenu = document.getElementById("language-menu");
+      var languageButtons = Array.from(languageMenu.querySelectorAll("[data-translate-language]"));
+      var defaultLanguageApplied = false;
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("visible");
+        }, 3300);
+      }
+      window.sahanShowToast = showToast;
+
+      function setLanguageMenuOpen(open) {
+        languageMenu.hidden = !open;
+        languageToggle.setAttribute("aria-expanded", String(open));
+      }
+
+      function setSelectedLanguage(language) {
+        languageButtons.forEach(function (button) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.getAttribute("data-translate-language") === language)
+          );
+        });
+      }
+
+      var googleTranslateObserver = new MutationObserver(function () {
+        var select = document.querySelector("#google_translate_element .goog-te-combo");
+        if (select) {
+          var storedLanguage = "";
+          try { storedLanguage = window.localStorage.getItem("sahan-language") || ""; } catch (error) {}
+          var language = defaultLanguageApplied
+            ? (select.value || "en")
+            : (storedLanguage || "en");
+
+          if (!defaultLanguageApplied) {
+            defaultLanguageApplied = true;
+            if (language !== (select.value || "")) {
+              select.value = language;
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          }
+
+          setSelectedLanguage(language);
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+        }
+      });
+      googleTranslateObserver.observe(document.getElementById("google_translate_element"), {
+        childList: true,
+        subtree: true
+      });
+
+      var detailOverlay = document.getElementById("vehicle-detail");
+      var detailMainImage = document.getElementById("detail-main-image");
+      var detailThumbnails = document.getElementById("detail-thumbnails");
+      var detailGallery = document.getElementById("detail-gallery");
+      var detailImages = [];
+      var detailImageIndex = 0;
+      var detailReturnFocus = null;
+      var currentDetailItem = null;
+      var selectedAccessoryItems = [];
+
+      function renderAccessoryCart(isAccessory) {
+        var addButton = document.getElementById("add-accessory-item");
+        var panel = document.getElementById("selected-items-panel");
+        var list = document.getElementById("selected-items-list");
+        var selected = currentDetailItem && selectedAccessoryItems.some(function (item) {
+          return item.id === currentDetailItem.id;
+        });
+        addButton.hidden = !isAccessory;
+        addButton.textContent = selected ? "Remove item" : "Add item";
+        addButton.setAttribute("aria-pressed", String(Boolean(selected)));
+        addButton.setAttribute("aria-label", (selected ? "Ka saar " : "Ku dar ") +
+          (currentDetailItem ? currentDetailItem.name : "item"));
+        panel.hidden = !isAccessory || selectedAccessoryItems.length === 0;
+        document.getElementById("selected-items-count").textContent =
+          selectedAccessoryItems.length + (selectedAccessoryItems.length === 1 ? " item" : " items");
+        list.replaceChildren();
+        selectedAccessoryItems.forEach(function (item) {
+          var row = document.createElement("li");
+          row.className = "selected-item-row";
+          var name = document.createElement("span");
+          name.className = "selected-item-name";
+          name.textContent = item.name;
+          var price = document.createElement("span");
+          price.className = "selected-item-price";
+          price.textContent = item.price;
+          var remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "selected-item-remove";
+          remove.textContent = "Remove";
+          remove.setAttribute("aria-label", "Ka saar " + item.name);
+          remove.addEventListener("click", function () {
+            selectedAccessoryItems = selectedAccessoryItems.filter(function (selectedItem) {
+              return selectedItem.id !== item.id;
+            });
+            renderAccessoryCart(Boolean(currentDetailItem));
+          });
+          row.append(name, price, remove);
+          list.appendChild(row);
+        });
+        document.getElementById("request-selected-items").value = JSON.stringify(selectedAccessoryItems);
+      }
+
+      window.sahanClearAccessoryCart = function () {
+        selectedAccessoryItems = [];
+        currentDetailItem = null;
+        renderAccessoryCart(false);
+      };
+
+      function showDetailImage(index) {
+        if (!detailImages.length) return;
+        detailImageIndex = (index + detailImages.length) % detailImages.length;
+        var image = detailImages[detailImageIndex];
+        detailMainImage.classList.remove("is-changing");
+        detailMainImage.src = image.src;
+        detailMainImage.alt = image.alt;
+        void detailMainImage.offsetWidth;
+        detailMainImage.classList.add("is-changing");
+        document.getElementById("detail-image-count").textContent =
+          (detailImageIndex + 1) + " / " + detailImages.length;
+        document.getElementById("detail-image-label").textContent = image.label;
+        var hasMultipleImages = detailImages.length > 1;
+        document.getElementById("detail-image-count").hidden = !hasMultipleImages;
+        document.getElementById("detail-prev").hidden = !hasMultipleImages;
+        document.getElementById("detail-next").hidden = !hasMultipleImages;
+        detailThumbnails.hidden = !hasMultipleImages;
+        Array.from(detailThumbnails.children).forEach(function (thumbnail, thumbnailIndex) {
+          thumbnail.setAttribute("aria-pressed", String(thumbnailIndex === detailImageIndex));
+        });
+      }
+
+      function openVehicleDetail(button) {
+        if (detailOverlay.dataset.requestPending === "true") return;
+        var card = button.closest(".vehicle-card, .accessory-card, .course-card");
+        if (!card) return;
+        document.querySelector(".vehicle-detail-dialog").classList.remove("is-requesting");
+        document.querySelector(".detail-content").hidden = false;
+        document.getElementById("detail-request-loading").hidden = true;
+        document.getElementById("detail-request-success").hidden = true;
+        var category = button.getAttribute("data-item-category") ||
+          (card.classList.contains("accessory-card") ? "accessory" : (card.classList.contains("course-card") ? "course" : "sale"));
+        var isAccessory = category === "accessory" || card.classList.contains("accessory-card");
+        var isCourse = category === "course";
+        var titleElement = card.querySelector(".vehicle-title, .accessory-body h2, .course-content h2");
+        var title = titleElement.textContent.trim();
+        var mainImage = card.querySelector(".vehicle-image img") || card.querySelector("img");
+        var metadata = Array.from(card.querySelectorAll(".vehicle-meta span, .rental-perks span")).map(function (item) {
+          return item.textContent.trim();
+        });
+        var primaryImage = {
+          src: mainImage ? (mainImage.currentSrc || mainImage.src) : "./assets/scren%20logo.jpeg",
+          alt: mainImage ? (mainImage.alt || title) : title,
+          label: isAccessory ? "Sawirka agabka" : (isCourse ? "Astaanta koorsada" : "Sawirka gaadhiga")
+        };
+        detailImages = [primaryImage];
+        var tag = card.querySelector(".vehicle-tag");
+        var price = card.querySelector(".vehicle-price, .accessory-bottom strong, .course-price");
+        var subtitle = card.querySelector(".vehicle-subtitle");
+        var description = isAccessory
+          ? card.querySelector(".accessory-body p, .vehicle-subtitle").textContent.trim()
+          : isCourse
+            ? card.querySelector(".course-content p").textContent.trim()
+            : subtitle ? subtitle.textContent.trim() : "";
+        document.getElementById("detail-heading").textContent =
+          isAccessory ? "Faahfaahinta agabka" : (isCourse ? "Faahfaahinta koorsada" : "Faahfaahinta gaadhiga");
+        detailGallery.setAttribute("aria-label",
+          isAccessory ? "Sawirka agabka" : (isCourse ? "Astaanta koorsada" : "Sawirrada gaadhiga"));
+        document.getElementById("detail-tag").textContent = tag ? tag.textContent.trim() : (isCourse ? "Koorso" : "Agab");
+        document.getElementById("detail-title").textContent = title;
+        document.getElementById("detail-price").textContent = price.textContent.trim();
+        currentDetailItem = isAccessory ? {
+          id: String(card.dataset.itemId || title).slice(0, 100),
+          name: title.slice(0, 160),
+          price: price.textContent.trim().slice(0, 100)
+        } : null;
+        renderAccessoryCart(isAccessory);
+        document.getElementById("detail-specs").textContent =
+          isAccessory || isCourse ? description : (description ? [description].concat(metadata) : metadata).join(" · ");
+        document.getElementById("request-item-id").value = card.dataset.itemId || "";
+        document.getElementById("request-item-title").value = title;
+        document.getElementById("request-item-type").value = category;
+        while (detailThumbnails.firstChild) detailThumbnails.removeChild(detailThumbnails.firstChild);
+        detailImages.forEach(function (image, index) {
+          var thumbnail = document.createElement("button");
+          var preview = document.createElement("img");
+          var label = document.createElement("span");
+          thumbnail.type = "button";
+          thumbnail.className = "detail-thumb";
+          thumbnail.setAttribute("aria-label", image.label);
+          thumbnail.setAttribute("aria-pressed", "false");
+          thumbnail.dataset.imageIndex = String(index);
+          preview.src = image.src;
+          preview.alt = "";
+          preview.loading = "lazy";
+          label.textContent = image.label;
+          thumbnail.appendChild(preview);
+          thumbnail.appendChild(label);
+          detailThumbnails.appendChild(thumbnail);
+        });
+        showDetailImage(0);
+        detailReturnFocus = button;
+        stopCarouselRotation();
+        detailOverlay.hidden = false;
+        document.body.classList.add("detail-open");
+        document.getElementById("detail-back").focus();
+      }
+
+      function closeVehicleDetail() {
+        if (detailOverlay.hidden || detailOverlay.dataset.requestPending === "true") return;
+        detailOverlay.hidden = true;
+        document.body.classList.remove("detail-open");
+        if (detailReturnFocus && detailReturnFocus.isConnected) detailReturnFocus.focus();
+        startCarouselRotation();
+      }
+
+      document.addEventListener("click", function (event) {
+        var button = event.target.closest("[data-vehicle-sell], [data-item-detail]");
+        if (button) openVehicleDetail(button);
+      });
+      document.getElementById("detail-back").addEventListener("click", closeVehicleDetail);
+      document.getElementById("add-accessory-item").addEventListener("click", function () {
+        if (!currentDetailItem) return;
+        var currentIndex = selectedAccessoryItems.findIndex(function (item) {
+          return item.id === currentDetailItem.id;
+        });
+        if (currentIndex >= 0) selectedAccessoryItems.splice(currentIndex, 1);
+        else selectedAccessoryItems.push(Object.assign({}, currentDetailItem));
+        renderAccessoryCart(true);
+      });
+      document.getElementById("detail-prev").addEventListener("click", function () {
+        showDetailImage(detailImageIndex - 1);
+      });
+      document.getElementById("detail-next").addEventListener("click", function () {
+        showDetailImage(detailImageIndex + 1);
+      });
+      detailThumbnails.addEventListener("click", function (event) {
+        var thumbnail = event.target.closest("[data-image-index]");
+        if (thumbnail) showDetailImage(Number(thumbnail.dataset.imageIndex));
+      });
+      detailOverlay.addEventListener("click", function (event) {
+        if (event.target === detailOverlay) closeVehicleDetail();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (detailOverlay.hidden) return;
+        if (event.key === "Escape") {
+          closeVehicleDetail();
+          return;
+        }
+        if (event.key === "ArrowLeft") {
+          showDetailImage(detailImageIndex - 1);
+          return;
+        }
+        if (event.key === "ArrowRight") {
+          showDetailImage(detailImageIndex + 1);
+          return;
+        }
+        if (event.key === "Tab") {
+          var focusableElements = Array.from(detailOverlay.querySelectorAll("button:not(:disabled)"));
+          var first = focusableElements[0];
+          var last = focusableElements[focusableElements.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      var carousel = document.getElementById("vehicle-carousel");
+      var carouselDots = document.getElementById("carousel-dots");
+      var carouselImage = document.getElementById("carousel-image");
+      var carouselLink = document.querySelector(".carousel-link");
+      var carouselIndex = 0;
+      var carouselTimer = null;
+      var carouselReducedMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      var carouselVehicles = [];
+
+      function showCarouselVehicle(index) {
+        if (!carouselVehicles.length) return;
+        carouselIndex = (index + carouselVehicles.length) % carouselVehicles.length;
+        var vehicle = carouselVehicles[carouselIndex];
+        carouselImage.classList.remove("is-changing");
+        carouselImage.src = vehicle.image;
+        carouselImage.alt = vehicle.imageAlt || vehicle.title;
+        void carouselImage.offsetWidth;
+        carouselImage.classList.add("is-changing");
+        document.getElementById("carousel-tag").textContent = vehicle.tag;
+        document.getElementById("carousel-counter").textContent =
+          String(carouselIndex + 1).padStart(2, "0") + " / " + String(carouselVehicles.length).padStart(2, "0");
+        document.getElementById("carousel-title").textContent = vehicle.title;
+        document.getElementById("carousel-price").textContent = vehicle.price;
+        document.getElementById("carousel-specs").textContent = [vehicle.subtitle].concat(vehicle.metadata).join(" · ");
+        document.querySelector(".carousel-kicker").textContent = vehicle.category;
+        carouselLink.href = "#" + vehicle.route;
+        carouselLink.dataset.route = vehicle.route;
+        var linkLabel = Array.from(carouselLink.childNodes).find(function (node) { return node.nodeType === 3; });
+        if (linkLabel) linkLabel.nodeValue = vehicle.linkText + " ";
+        Array.from(carouselDots.children).forEach(function (dot, dotIndex) {
+          dot.setAttribute("aria-pressed", String(dotIndex === carouselIndex));
+        });
+      }
+
+      function stopCarouselRotation() {
+        if (carouselTimer !== null) {
+          window.clearInterval(carouselTimer);
+          carouselTimer = null;
+        }
+      }
+
+      function startCarouselRotation() {
+        var homePage = carousel.closest(".page-view");
+        if (carouselReducedMotion || carouselVehicles.length < 2 || document.hidden || homePage.hidden) {
+          stopCarouselRotation();
+          return;
+        }
+        if (carouselTimer === null) {
+          carouselTimer = window.setInterval(function () {
+            showCarouselVehicle(carouselIndex + 1);
+          }, 2000);
+        }
+      }
+
+      function renderCarouselDots() {
+        carouselDots.replaceChildren();
+        carouselVehicles.forEach(function (vehicle, index) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "carousel-dot";
+          dot.setAttribute("aria-label", "Eeg " + vehicle.title);
+          dot.setAttribute("aria-pressed", String(index === carouselIndex));
+          dot.addEventListener("click", function () { showCarouselVehicle(index); });
+          carouselDots.appendChild(dot);
+        });
+      }
+
+      window.sahanUpdateCarousel = function (vehicles) {
+        stopCarouselRotation();
+        carouselVehicles = Array.isArray(vehicles) ? vehicles.slice() : [];
+        carouselIndex = 0;
+        if (!carouselVehicles.length) {
+          carouselDots.replaceChildren();
+          carousel.hidden = true;
+          return;
+        }
+        carousel.hidden = false;
+        renderCarouselDots();
+        showCarouselVehicle(carouselIndex);
+        startCarouselRotation();
+      };
+
+      document.getElementById("carousel-prev").addEventListener("click", function () {
+        showCarouselVehicle(carouselIndex - 1);
+      });
+      document.getElementById("carousel-next").addEventListener("click", function () {
+        showCarouselVehicle(carouselIndex + 1);
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopCarouselRotation();
+        else startCarouselRotation();
+      });
+      carousel.hidden = true;
+
+      function setMenuOpen(open, restoreFocus) {
+        nav.classList.toggle("open", open);
+        nav.setAttribute("aria-hidden", String(!open));
+        nav.inert = !open;
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close page menu" : "Open page menu");
+        menuLabel.textContent = open ? "Close" : "Menu";
+        if (!open && restoreFocus) menuToggle.focus();
+        if (open) nav.querySelector("a").focus();
+      }
+
+      function navigate(page, updateHistory, sectionId) {
+        if (!pageTitles[page]) return;
+        pageViews.forEach(function (view) {
+          view.hidden = view.getAttribute("data-page") !== page;
+        });
+        startCarouselRotation();
+        navLinks.forEach(function (link) {
+          if (link.getAttribute("data-route") === page) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        document.title = "SAHAN AUTO CAR | " + pageTitles[page];
+        if (updateHistory !== false) history.pushState({ page: page }, "", "#" + page);
+        setMenuOpen(false, nav.contains(document.activeElement));
+        if (sectionId) {
+          window.setTimeout(function () {
+            var section = document.getElementById(sectionId);
+            if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 0);
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      routeLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          navigate(link.getAttribute("data-route"), true, link.getAttribute("data-section"));
+        });
+      });
+
+      window.addEventListener("popstate", function () {
+        var route = location.hash.slice(1);
+        navigate(pageTitles[route] ? route : "home", false);
+      });
+
+      menuToggle.addEventListener("click", function () {
+        var open = menuToggle.getAttribute("aria-expanded") !== "true";
+        setMenuOpen(open, false);
+      });
+
+      document.addEventListener("click", function (event) {
+        if (menuToggle.getAttribute("aria-expanded") === "true" &&
+            !nav.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+          setMenuOpen(false, false);
+        }
+        if (!languageControl.contains(event.target)) setLanguageMenuOpen(false);
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+          setMenuOpen(false, true);
+        }
+        if (event.key === "Escape" && !languageMenu.hidden) {
+          setLanguageMenuOpen(false);
+          languageToggle.focus();
+        }
+      });
+
+      languageToggle.addEventListener("click", function () {
+        setLanguageMenuOpen(languageMenu.hidden);
+      });
+      languageButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var language = button.getAttribute("data-translate-language");
+          var attempts = 0;
+
+          setLanguageMenuOpen(false);
+          languageToggle.focus();
+          if (button.getAttribute("aria-pressed") === "true") return;
+
+          function applyLanguage() {
+            var select = document.querySelector("#google_translate_element .goog-te-combo");
+            var hasLanguage = select && Array.from(select.options).some(function (option) {
+              return option.value === language;
+            });
+            if (hasLanguage) {
+              select.value = language;
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+              try { window.localStorage.setItem("sahan-language", language); } catch (error) {}
+              document.documentElement.lang = language;
+              document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+              setSelectedLanguage(language);
+              return;
+            }
+            if (window.googleTranslateFailed || attempts >= 30) {
+              showToast(window.googleTranslateFailed
+                ? "Adeegga tarjumaaddu lama soo rarin. Hubi isku xirka internet-ka."
+                : "Adeegga tarjumaaddu weli ma diyaar aha. Fadlan mar kale isku day.");
+              return;
+            }
+            attempts += 1;
+            window.setTimeout(applyLanguage, 200);
+          }
+
+          applyLanguage();
+        });
+      });
+
+      themeToggle.addEventListener("click", function () {
+        var dark = document.body.dataset.theme !== "dark";
+        document.body.dataset.theme = dark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        themeToggle.setAttribute("aria-label", dark ? "Enable light mode" : "Enable dark mode");
+        themeIcon.setAttribute("href", dark ? "#i-sun" : "#i-moon");
+        themeLabel.textContent = dark ? "Light mode" : "Dark mode";
+      });
+
+      document.querySelectorAll(".search-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          activeMode = tab.getAttribute("data-mode");
+          document.querySelectorAll(".search-tab").forEach(function (other) {
+            var selected = other === tab;
+            other.classList.toggle("active", selected);
+            other.setAttribute("aria-selected", String(selected));
+          });
+        });
+      });
+
+      document.getElementById("home-search").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var query = document.getElementById("home-query").value.trim().toLowerCase();
+        var type = document.getElementById("home-type").value;
+        var budget = document.getElementById("home-budget").value;
+        if (activeMode !== "used") {
+          navigate(activeMode);
+          return;
+        }
+        navigate("used");
+        document.getElementById("filter-type").value = type;
+        document.getElementById("max-price").value = budget;
+        currentQuery = query;
+        applyVehicleFilters();
+      });
+
+      function applyVehicleFilters(query) {
+        if (typeof query === "string") currentQuery = query;
+        var cards = Array.from(document.querySelectorAll("#used-grid .vehicle-card"));
+        var type = document.getElementById("filter-type").value;
+        var min = Number(document.getElementById("min-price").value) || 0;
+        var max = Number(document.getElementById("max-price").value) || Infinity;
+        var year = document.getElementById("filter-year").value;
+        var mileage = Number(document.querySelector("#filter-mileage").value) || Infinity;
+        var maxMileage = Number(document.querySelector(".range-wrap input").value) || Infinity;
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var price = Number(card.dataset.price);
+          var cardYear = Number(card.dataset.year);
+          var cardMileage = Number(card.dataset.mileage);
+          var isYearMatch = !year || (year === "older" ? cardYear <= 2015 : cardYear >= Number(year));
+          var searchText = (card.dataset.name + " " + card.dataset.type).toLowerCase();
+          var show = (!type || card.dataset.type === type) &&
+            price >= min && price <= max &&
+            isYearMatch &&
+            cardMileage <= mileage &&
+            cardMileage <= maxMileage &&
+            (!currentQuery || searchText.indexOf(currentQuery) !== -1);
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        document.getElementById("result-count").textContent = String(visible);
+        document.getElementById("empty-state").classList.toggle("visible", visible === 0);
+      }
+      window.sahanApplyVehicleFilters = applyVehicleFilters;
+
+      ["filter-type", "min-price", "max-price", "filter-year", "filter-mileage"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () { applyVehicleFilters(); });
+        document.getElementById(id).addEventListener("change", function () { applyVehicleFilters(); });
+      });
+      document.querySelector(".range-wrap input").addEventListener("input", function (event) {
+        document.getElementById("mileage-value").textContent = Number(event.target.value).toLocaleString("en-US") + " km";
+        applyVehicleFilters();
+      });
+      document.getElementById("clear-filters").addEventListener("click", function () {
+        currentQuery = "";
+        document.getElementById("filter-type").value = "";
+        document.getElementById("min-price").value = "";
+        document.getElementById("max-price").value = "";
+        document.getElementById("filter-year").value = "";
+        document.getElementById("filter-mileage").value = "";
+        document.querySelector(".range-wrap input").value = "200000";
+        document.getElementById("mileage-value").textContent = "200,000 km";
+        applyVehicleFilters();
+      });
+      function sortVehicleCards() {
+        var grid = document.getElementById("used-grid");
+        var cards = Array.from(grid.querySelectorAll(".vehicle-card"));
+        var mode = document.getElementById("sort-vehicles").value;
+        cards.sort(function (a, b) {
+          if (mode === "low") return Number(a.dataset.price) - Number(b.dataset.price);
+          if (mode === "high") return Number(b.dataset.price) - Number(a.dataset.price);
+          return Number(b.dataset.year) - Number(a.dataset.year);
+        });
+        cards.forEach(function (card) { grid.appendChild(card); });
+      }
+      window.sahanSortVehicleCards = sortVehicleCards;
+      document.getElementById("sort-vehicles").addEventListener("change", sortVehicleCards);
+
+      document.addEventListener("click", function (event) {
+        var button = event.target.closest(".heart");
+        if (!button) return;
+        var liked = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(liked));
+        button.setAttribute("aria-label", liked ? "Ka saar kuwa la jecel yahay" : "Ku dar kuwa la jecel yahay");
+      });
+
+      document.querySelectorAll("[data-message]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          showToast(button.getAttribute("data-message"));
+        });
+      });
+
+      document.getElementById("booking-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var submitButton = form.querySelector("button[type=submit]");
+        submitButton.disabled = true;
+        try {
+          await window.sahanSubmitRequest({
+            type: "rental",
+            customerName: document.getElementById("rental-customer-name").value.trim(),
+            phone: document.getElementById("rental-customer-phone").value.trim(),
+            message: "Codsi kiraysi",
+            itemId: "",
+            itemTitle: "",
+            location: document.getElementById("rental-location").value.trim(),
+            date: document.getElementById("rental-date").value,
+            days: document.getElementById("rental-days").value
+          });
+          form.reset();
+          showToast("Codsiga kiraysiga waa la diray. Maamulka ayaa kula soo xiriiri doona.");
+        } catch (error) {
+          console.error("Rental request submission failed:", error);
+          showToast("Codsiga lama diri karin. Hubi internet-ka oo mar kale isku day.");
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+      var dateInput = document.getElementById("rental-date");
+      dateInput.min = new Date().toISOString().slice(0, 10);
+
+      document.getElementById("accessory-search").addEventListener("input", function (event) {
+        var query = event.target.value.trim().toLowerCase();
+        document.querySelectorAll(".accessory-card").forEach(function (card) {
+          var text = (card.dataset.accessory + " " + card.innerText).toLowerCase();
+          card.hidden = query !== "" && text.indexOf(query) === -1;
+        });
+      });
+
+      document.getElementById("verify-form").addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var input = document.getElementById("verification-id");
+        var result = document.getElementById("verify-result");
+        var submitButton = event.currentTarget.querySelector("button[type=submit]");
+        result.className = "verify-result";
+        if (!input.checkValidity()) {
+          result.textContent = "Lambarku ha ka koobnaado 5 ilaa 24 xaraf, lambar ama jiitin.";
+          result.classList.add("error");
+          input.focus();
+          return;
+        }
+        submitButton.disabled = true;
+        result.textContent = "Waa la hubinayaa...";
+        try {
+          var certificate = await window.sahanVerifyCertificate(input.value.trim().toUpperCase());
+          if (!certificate) {
+            result.textContent = "Lambarkan lagama helin diiwaanka shahaadooyinka SAHAN.";
+            result.classList.add("error");
+          } else {
+            result.textContent = "Waa ansax: " + certificate.studentName + " · " + certificate.courseName + " · " + certificate.issuedAt + ".";
+            result.classList.add("success");
+          }
+        } catch (error) {
+          console.error("Certificate verification failed:", error);
+          result.textContent = "Xaqiijinta hadda lama samayn karin. Fadlan mar kale isku day.";
+          result.classList.add("error");
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      var revealSelector = [
+        ".hero-main",
+        ".hero-carousel",
+        ".search-panel",
+        ".section-heading",
+        ".service-card",
+        ".vehicle-card",
+        ".accessory-card",
+        ".course-card",
+        ".verification-card",
+        ".page-banner",
+        ".filter-panel",
+        ".results-head",
+        ".rental-heading",
+        ".booking-panel",
+        ".parallax-content",
+        ".trust-item",
+        ".footer-brand",
+        ".footer-column",
+        ".footer-bottom"
+      ].join(", ");
+
+      function setupScrollReveal() {
+        if (!("IntersectionObserver" in window) ||
+            (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          return;
+        }
+
+        var revealItems = Array.from(document.querySelectorAll(revealSelector));
+        var revealGroups = document.querySelectorAll(
+          ".service-grid, .vehicle-grid, .fleet-grid, .catalog-grid, .accessories-grid, .course-grid, .trust-items, .footer-main"
+        );
+        revealGroups.forEach(function (group) {
+          Array.from(group.children).forEach(function (item, index) {
+            if (item.matches(revealSelector)) {
+              item.style.setProperty("--reveal-delay", Math.min(index * 85, 300) + "ms");
+            }
+          });
+        });
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle(
+              "is-visible",
+              entry.isIntersecting && entry.intersectionRatio >= 0.12
+            );
+          });
+        }, { threshold: [0, 0.12] });
+
+        function forEachRevealItem(node, callback) {
+          if (node.nodeType !== 1) return;
+          if (node.matches(revealSelector)) callback(node);
+          node.querySelectorAll(revealSelector).forEach(callback);
+        }
+
+        function registerRevealItem(item) {
+          if (item.classList.contains("scroll-reveal")) return;
+          var group = item.parentElement;
+          if (group && group.matches(".service-grid, .vehicle-grid, .fleet-grid, .catalog-grid, .accessories-grid, .course-grid, .trust-items, .footer-main")) {
+            var index = Array.prototype.indexOf.call(group.children, item);
+            item.style.setProperty("--reveal-delay", Math.min(index * 85, 300) + "ms");
+          }
+          item.classList.add("scroll-reveal");
+          observer.observe(item);
+        }
+
+        revealItems.forEach(registerRevealItem);
+        var contentObserver = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            mutation.removedNodes.forEach(function (node) {
+              forEachRevealItem(node, function (item) {
+                if (!item.classList.contains("scroll-reveal")) return;
+                observer.unobserve(item);
+                item.classList.remove("scroll-reveal", "is-visible");
+              });
+            });
+            mutation.addedNodes.forEach(function (node) {
+              forEachRevealItem(node, registerRevealItem);
+            });
+          });
+        });
+        contentObserver.observe(document.body, { childList: true, subtree: true });
+        document.documentElement.classList.add("scroll-reveal-ready");
+      }
+
+      setupScrollReveal();
+      var initialRoute = location.hash.slice(1);
+      navigate(pageTitles[initialRoute] ? initialRoute : "home", false);
+    }());
+  </script>
+  <script src="./firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./sahan-public.js"></script>
+</body>
+</html>

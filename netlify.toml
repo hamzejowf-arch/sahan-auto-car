@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/admin"
+  to = "/management"
+  status = 301
+
+[[redirects]]
+  from = "/admin.html"
+  to = "/management"
+  status = 301
+
+[[redirects]]
+  from = "/management"
+  to = "/admin.html"
+  status = 200
